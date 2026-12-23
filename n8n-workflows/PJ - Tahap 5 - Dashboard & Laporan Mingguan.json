@@ -1,0 +1,1959 @@
+{
+  "id": "BLmXd4eUEzCqevPS",
+  "name": "PJ - Tahap 5 - Dashboard & Laporan Mingguan",
+  "active": false,
+  "isArchived": false,
+  "versionId": "2aa9edbb-3cd9-44bd-8cb1-b05745df7e95",
+  "createdAt": "2026-10-21T11:55:06.620Z",
+  "updatedAt": "2026-12-07T08:16:22.310Z",
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": true,
+    "errorWorkflow": "kQVaDhH2dRTxILj2",
+    "timezone": "Asia/Jakarta",
+    "saveDataErrorExecution": "all",
+    "saveDataSuccessExecution": "all",
+    "binaryMode": "separate"
+  },
+  "tags": [],
+  "description": "Tahap 5: laporan mingguan (metrik SQL -> SUB AI -> email pemilik). Sinkron Google Sheet lama nonaktif sejak 18 Nov; data baru ke Sheet lewat Tahap 5c.",
+  "connections": {
+    "09 | Senin 08.00 Jakarta": {
+      "main": [
+        [
+          {
+            "node": "09 | Hitung metrik terverifikasi",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "09 | Hitung metrik terverifikasi": {
+      "main": [
+        [
+          {
+            "node": "09 | Buka hasil database",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "09 | Buka hasil database": {
+      "main": [
+        [
+          {
+            "node": "09 | Laporan diaktifkan?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "09 | Laporan diaktifkan?": {
+      "main": [
+        [
+          {
+            "node": "09 | Panggil SUB AI Service",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "09 | Panggil SUB AI Service": {
+      "main": [
+        [
+          {
+            "node": "09 | Laporan AI valid?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "09 | Laporan AI valid?": {
+      "main": [
+        [
+          {
+            "node": "09 | Antrekan email laporan mingguan",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "09 | AI gagal - kirim metrik mentah",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "08 | Refresh dashboard tiap 15 menit": {
+      "main": [
+        [
+          {
+            "node": "08 | Baca sheet_patients",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "08 | Baca sheet_doctors",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "08 | Baca sheet_doctor_schedule",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "08 | Baca sheet_patient_schedule",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "08 | Baca sheet_treatments",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "08 | Baca sheet_pricing",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "08 | Baca sheet_invoicing_log",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "08 | Baca sheet_audit_log",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "08 | Baca sheet_patient_journey",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "08 | Refresh manual sebelum demo": {
+      "main": [
+        [
+          {
+            "node": "08 | Baca sheet_patients",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "08 | Baca sheet_doctors",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "08 | Baca sheet_doctor_schedule",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "08 | Baca sheet_patient_schedule",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "08 | Baca sheet_treatments",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "08 | Baca sheet_pricing",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "08 | Baca sheet_invoicing_log",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "08 | Baca sheet_audit_log",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "08 | Baca sheet_patient_journey",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "08 | Baca sheet_patients": {
+      "main": [
+        [
+          {
+            "node": "08 | Ada perubahan patients?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "08 | Ada perubahan patients?": {
+      "main": [
+        [
+          {
+            "node": "08 | Tulis patients",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "08 | Tulis patients": {
+      "main": [
+        [
+          {
+            "node": "08 | Tandai patients tersinkron",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "08 | Baca sheet_doctors": {
+      "main": [
+        [
+          {
+            "node": "08 | Ada perubahan doctors?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "08 | Ada perubahan doctors?": {
+      "main": [
+        [
+          {
+            "node": "08 | Tulis doctors",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "08 | Tulis doctors": {
+      "main": [
+        [
+          {
+            "node": "08 | Tandai doctors tersinkron",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "08 | Baca sheet_doctor_schedule": {
+      "main": [
+        [
+          {
+            "node": "08 | Ada perubahan doctor_schedule?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "08 | Ada perubahan doctor_schedule?": {
+      "main": [
+        [
+          {
+            "node": "08 | Tulis doctor_schedule",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "08 | Tulis doctor_schedule": {
+      "main": [
+        [
+          {
+            "node": "08 | Tandai doctor_schedule tersinkron",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "08 | Baca sheet_patient_schedule": {
+      "main": [
+        [
+          {
+            "node": "08 | Ada perubahan patient_schedule?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "08 | Ada perubahan patient_schedule?": {
+      "main": [
+        [
+          {
+            "node": "08 | Tulis patient_schedule",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "08 | Tulis patient_schedule": {
+      "main": [
+        [
+          {
+            "node": "08 | Tandai patient_schedule tersinkron",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "08 | Baca sheet_treatments": {
+      "main": [
+        [
+          {
+            "node": "08 | Ada perubahan treatments?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "08 | Ada perubahan treatments?": {
+      "main": [
+        [
+          {
+            "node": "08 | Tulis treatments",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "08 | Tulis treatments": {
+      "main": [
+        [
+          {
+            "node": "08 | Tandai treatments tersinkron",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "08 | Baca sheet_pricing": {
+      "main": [
+        [
+          {
+            "node": "08 | Ada perubahan pricing?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "08 | Ada perubahan pricing?": {
+      "main": [
+        [
+          {
+            "node": "08 | Tulis pricing",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "08 | Tulis pricing": {
+      "main": [
+        [
+          {
+            "node": "08 | Tandai pricing tersinkron",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "08 | Baca sheet_invoicing_log": {
+      "main": [
+        [
+          {
+            "node": "08 | Ada perubahan invoicing_log?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "08 | Ada perubahan invoicing_log?": {
+      "main": [
+        [
+          {
+            "node": "08 | Tulis invoicing_log",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "08 | Tulis invoicing_log": {
+      "main": [
+        [
+          {
+            "node": "08 | Tandai invoicing_log tersinkron",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "08 | Baca sheet_audit_log": {
+      "main": [
+        [
+          {
+            "node": "08 | Ada perubahan audit_log?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "08 | Ada perubahan audit_log?": {
+      "main": [
+        [
+          {
+            "node": "08 | Tulis audit_log",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "08 | Tulis audit_log": {
+      "main": [
+        [
+          {
+            "node": "08 | Tandai audit_log tersinkron",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "08 | Baca sheet_patient_journey": {
+      "main": [
+        [
+          {
+            "node": "08 | Ada perubahan patient_journey?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "08 | Ada perubahan patient_journey?": {
+      "main": [
+        [
+          {
+            "node": "08 | Tulis patient_journey",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "08 | Tulis patient_journey": {
+      "main": [
+        [
+          {
+            "node": "08 | Tandai patient_journey tersinkron",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "*/15 * * * *"
+            }
+          ]
+        }
+      },
+      "id": "00099bbf-054c-427f-90ec-3fbf385318f5",
+      "name": "08 | Refresh dashboard tiap 15 menit",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        -384,
+        224
+      ],
+      "disabled": true,
+      "notes": "Sinkronisasi ke 4 tab Sheets. Gunakan row_id sebagai key upsert."
+    },
+    {
+      "parameters": {},
+      "id": "da51bd35-6294-41ef-acf6-f03b52fabe11",
+      "name": "08 | Refresh manual sebelum demo",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        608
+      ],
+      "notes": "Klik Execute workflow (pilih trigger ini) sebelum membuka Looker Studio saat demo.",
+      "disabled": false
+    },
+    {
+      "parameters": {
+        "content": "### Sinkronisasi 9 tab Google Sheet (upsert baris berubah saja)",
+        "height": 120,
+        "width": 900,
+        "color": 7
+      },
+      "id": "6032b6ef-5d30-4944-a550-1d2411dc0141",
+      "name": "BAGIAN - Sinkronisasi 4 dataset ke Google Sheets (Looker Studio)",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -48,
+        128
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 8 * * 1"
+            }
+          ]
+        }
+      },
+      "id": "d7c2b045-23b4-4c3d-a847-27e7aae7052d",
+      "name": "09 | Senin 08.00 Jakarta",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        1632
+      ],
+      "notes": "Periode Senin 00.00 sampai Senin berikutnya, minggu sebelumnya."
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "SELECT pj.weekly_context() AS payload;",
+        "options": {}
+      },
+      "id": "853fa0d6-cca0-416f-9c93-f61fabf13b57",
+      "name": "09 | Hitung metrik terverifikasi",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        304,
+        1632
+      ],
+      "notes": "Agregasi numerik deterministik dan tanpa identitas pasien.",
+      "credentials": {
+        "postgres": {
+          "id": "GANTI_CREDENTIAL",
+          "name": "Postgres account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "return $input.all().map(i => ({json:i.json.payload}));"
+      },
+      "id": "f117750d-41d9-4e01-bae4-5ae5382acc47",
+      "name": "09 | Buka hasil database",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        608,
+        1632
+      ],
+      "notes": "Mengubah kolom payload JSONB dari PostgreSQL menjadi data item. Tidak menjalankan keputusan bisnis."
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "SELECT pj.act_weekly($1::jsonb) AS payload;",
+        "options": {
+          "queryReplacement": "={{ [JSON.stringify($json)] }}"
+        }
+      },
+      "id": "f57c630b-f983-41ca-a344-3145ca979211",
+      "name": "09 | Antrekan email laporan mingguan",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        1792,
+        1520
+      ],
+      "notes": "act_weekly: email laporan AI + metrik sumber SQL ke pemilik via outbox (dikirim dispatcher Infra).",
+      "credentials": {
+        "postgres": {
+          "id": "GANTI_CREDENTIAL",
+          "name": "Postgres account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "0819ce8d-e4ec-4c05-ace0-701341bba38e",
+              "leftValue": "={{ $json.route }}",
+              "rightValue": "ai",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "0111aca5-cb84-48b5-a285-cb7a3c9b190c",
+      "name": "09 | Laporan diaktifkan?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        912,
+        1632
+      ],
+      "notes": "False: setup belum enabled, jangan memanggil model."
+    },
+    {
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "0TVyKbcB7wmvQb8C",
+          "cachedResultName": "PJ4 - SUB AI Service"
+        },
+        "mode": "each",
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      },
+      "id": "2925c013-1d96-49bc-a439-4421aaa00e33",
+      "name": "09 | Panggil SUB AI Service",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.3,
+      "position": [
+        1200,
+        1632
+      ],
+      "notes": "Input: task, ai_input, groq_model serta konteks lokal. Output: konteks yang sama + result, ai_ok, error. Tunggu hasil sebelum menulis database."
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "763f0af6-e95f-44f9-8afb-bb1be81c9cfd",
+              "leftValue": "={{ $json.ai_ok ? \"yes\" : \"no\" }}",
+              "rightValue": "yes",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "a1a6bd25-2d8b-46bd-beb0-e95556fd44c9",
+      "name": "09 | Laporan AI valid?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1504,
+        1632
+      ],
+      "notes": "Keputusan di n8n: laporan AI valid -> email laporan; gagal -> email metrik mentah."
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "SELECT pj.act_ai_fallback($1::jsonb) AS payload;",
+        "options": {
+          "queryReplacement": "={{ [JSON.stringify($json)] }}"
+        }
+      },
+      "id": "cbe816ad-1549-489b-8dfb-271d7ccfd0ae",
+      "name": "09 | AI gagal - kirim metrik mentah",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        1792,
+        1728
+      ],
+      "notes": "act_ai_fallback (task=weekly): email fallback berisi metrik SQL, kegagalan Groq dicatat.",
+      "credentials": {
+        "postgres": {
+          "id": "GANTI_CREDENTIAL",
+          "name": "Postgres account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "### Laporan mingguan: metrik SQL -> Groq -> email pemilik",
+        "height": 120,
+        "width": 900,
+        "color": 7
+      },
+      "id": "c901f248-11a4-40ee-903c-7c7854a2504f",
+      "name": "BAGIAN - Laporan mingguan: metrik SQL -> Groq -> email pemilik",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -48,
+        1344
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Tahap 5 - Dashboard & Laporan Mingguan (v6.4)\n- Tiap 15 menit (atau **Refresh manual sebelum demo**): 9 view `pj.sheet_*` -> 9 tab Sheet \"PJ4 Dashboard Klinik Gigi\" (Table milik kelompok, header baris 3).\n- **Hanya baris baru/berubah** yang dikirim (`pj.sheet_changed`), di-upsert berdasarkan ID. Tidak ada yang dikosongkan/dihapus. Setelah sukses, `pj.sheet_mark_synced` mencatatnya.\n- Baris yang tidak berubah di Supabase tidak disentuh (editan manual aman). Kalau baris itu berubah di Supabase, Supabase menang.\n- Baris yang dihapus di Supabase tidak dihapus dari Sheet.\n- Senin 08.00: metrik SQL tanpa identitas -> SUB AI -> email pemilik via Infra.\n\n**SETUP:** Settings > Error Workflow = PJ4 - Error Handler.",
+        "height": 300,
+        "width": 1300
+      },
+      "id": "14f9c583-dbf0-45ce-98bb-2930fa8e2d93",
+      "name": "BACA - PJ4 - Tahap 5 - Dashboard & Laporan Mingguan",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -48,
+        -320
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "SELECT q.*, c.row_hash AS _hash FROM (SELECT patient_id, patient_name, contact_info, membership, membership_id, discount, assurance, payment_type, tanggal_kunjungan_terakhir::text AS tanggal_kunjungan_terakhir, jadwal_recall::text AS jadwal_recall, terdaftar, punya_telegram, punya_email FROM pj.sheet_patients) q JOIN pj.sheet_changed('patients') c ON c.row_id = q.patient_id::text ORDER BY q.patient_id;",
+        "options": {}
+      },
+      "id": "c530e20c-2876-4a8c-8b83-3e36da117332",
+      "name": "08 | Baca sheet_patients",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        528,
+        208
+      ],
+      "executeOnce": true,
+      "credentials": {
+        "postgres": {
+          "id": "GANTI_CREDENTIAL",
+          "name": "Postgres account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "matchingColumns": [
+            "patient_id"
+          ],
+          "schema": [],
+          "value": {}
+        },
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "GANTI_GOOGLE_SHEET_ID"
+        },
+        "operation": "appendOrUpdate",
+        "options": {
+          "cellFormat": "RAW",
+          "handlingExtraData": "ignoreIt",
+          "locationDefine": {
+            "values": {
+              "firstDataRow": 4,
+              "headerRow": 3
+            }
+          },
+          "useAppend": false
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "patients"
+        }
+      },
+      "id": "ffde5610-ec02-4a33-803e-ab56bf0db5d7",
+      "name": "08 | Tulis patients",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        784,
+        208
+      ],
+      "notes": "Header di baris 3. Kolom tambahan dari view otomatis jadi kolom baru di kanan.",
+      "disabled": false,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "GANTI_CREDENTIAL",
+          "name": "sheet personal"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "SELECT q.*, c.row_hash AS _hash FROM (SELECT * FROM pj.sheet_doctors) q JOIN pj.sheet_changed('doctors') c ON c.row_id = q.doctor_id::text ORDER BY q.doctor_id;",
+        "options": {}
+      },
+      "id": "da92fa6c-315d-4c99-ab60-66681b68eb66",
+      "name": "08 | Baca sheet_doctors",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        528,
+        432
+      ],
+      "executeOnce": true,
+      "credentials": {
+        "postgres": {
+          "id": "GANTI_CREDENTIAL",
+          "name": "Postgres account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "matchingColumns": [
+            "doctor_id"
+          ],
+          "schema": [],
+          "value": {}
+        },
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "GANTI_GOOGLE_SHEET_ID"
+        },
+        "operation": "appendOrUpdate",
+        "options": {
+          "cellFormat": "RAW",
+          "handlingExtraData": "ignoreIt",
+          "locationDefine": {
+            "values": {
+              "firstDataRow": 4,
+              "headerRow": 3
+            }
+          },
+          "useAppend": false
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "doctors"
+        }
+      },
+      "id": "e83e036f-6a75-4add-b61b-e15a2321c7b5",
+      "name": "08 | Tulis doctors",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        784,
+        432
+      ],
+      "disabled": false,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "GANTI_CREDENTIAL",
+          "name": "sheet personal"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "SELECT q.*, c.row_hash AS _hash FROM (SELECT doctor_schedule_id, doctor_id, date::text AS date, \"time\", status_slot, availability_count, selected_treatment, doctor_name, hari FROM pj.sheet_doctor_schedule) q JOIN pj.sheet_changed('doctor_schedule') c ON c.row_id = q.doctor_schedule_id::text ORDER BY q.date, q.\"time\", q.doctor_id;",
+        "options": {}
+      },
+      "id": "c26828d5-966b-447f-b54c-5ab3b52b3fb5",
+      "name": "08 | Baca sheet_doctor_schedule",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        528,
+        640
+      ],
+      "executeOnce": true,
+      "credentials": {
+        "postgres": {
+          "id": "GANTI_CREDENTIAL",
+          "name": "Postgres account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "matchingColumns": [
+            "doctor_schedule_id"
+          ],
+          "schema": [],
+          "value": {}
+        },
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "GANTI_GOOGLE_SHEET_ID"
+        },
+        "operation": "appendOrUpdate",
+        "options": {
+          "cellFormat": "RAW",
+          "handlingExtraData": "ignoreIt",
+          "locationDefine": {
+            "values": {
+              "firstDataRow": 4,
+              "headerRow": 3
+            }
+          },
+          "useAppend": false
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "doctor_schedule"
+        }
+      },
+      "id": "23e541f0-77df-4528-9643-adb85917ca11",
+      "name": "08 | Tulis doctor_schedule",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        784,
+        640
+      ],
+      "disabled": false,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "GANTI_CREDENTIAL",
+          "name": "sheet personal"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "SELECT q.*, c.row_hash AS _hash FROM (SELECT booking_id, submit_date, booking_date::text AS booking_date, patient_id, patient_name, doctor_id, doctor_name, status_booking, booking_time, hari, selected_treatment, durasi_menit, sumber, hadir, keluhan, jumlah_keluhan, darurat, reminder_h1, reminder_h2, konfirmasi, waktu_respon, replaces_booking_id, rating, sentimen FROM pj.sheet_patient_schedule) q JOIN pj.sheet_changed('patient_schedule') c ON c.row_id = q.booking_id::text ORDER BY q.booking_id;",
+        "options": {}
+      },
+      "id": "25b9bb17-ef8e-4ca7-ae31-9dffc714783a",
+      "name": "08 | Baca sheet_patient_schedule",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        528,
+        864
+      ],
+      "executeOnce": true,
+      "credentials": {
+        "postgres": {
+          "id": "GANTI_CREDENTIAL",
+          "name": "Postgres account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "matchingColumns": [
+            "booking_id"
+          ],
+          "schema": [],
+          "value": {}
+        },
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "GANTI_GOOGLE_SHEET_ID"
+        },
+        "operation": "appendOrUpdate",
+        "options": {
+          "cellFormat": "RAW",
+          "handlingExtraData": "ignoreIt",
+          "locationDefine": {
+            "values": {
+              "firstDataRow": 4,
+              "headerRow": 3
+            }
+          },
+          "useAppend": false
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "patient_schedule"
+        }
+      },
+      "id": "c3cca74a-088c-4664-a22d-453ebfdab52d",
+      "name": "08 | Tulis patient_schedule",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        784,
+        864
+      ],
+      "disabled": false,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "GANTI_CREDENTIAL",
+          "name": "sheet personal"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "SELECT q.*, c.row_hash AS _hash FROM (SELECT treatment_id, booking_id, patient_id, doctor_id, date::text AS date, \"time\", selected_treatment, final_treatment_type, total_pricing, jadwal_recall::text AS jadwal_recall, link_kuitansi, status_approval, other_notes, rencana_lanjutan, estimasi_biaya_lanjutan, summary_version FROM pj.sheet_treatments) q JOIN pj.sheet_changed('treatments') c ON c.row_id = q.treatment_id::text ORDER BY q.treatment_id;",
+        "options": {}
+      },
+      "id": "6b398dc8-17d2-4e00-9027-3c74f76eaa81",
+      "name": "08 | Baca sheet_treatments",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        528,
+        1088
+      ],
+      "executeOnce": true,
+      "credentials": {
+        "postgres": {
+          "id": "GANTI_CREDENTIAL",
+          "name": "Postgres account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "matchingColumns": [
+            "treatment_id"
+          ],
+          "schema": [],
+          "value": {}
+        },
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "GANTI_GOOGLE_SHEET_ID"
+        },
+        "operation": "appendOrUpdate",
+        "options": {
+          "cellFormat": "RAW",
+          "handlingExtraData": "ignoreIt",
+          "locationDefine": {
+            "values": {
+              "firstDataRow": 4,
+              "headerRow": 3
+            }
+          },
+          "useAppend": false
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "treatments"
+        }
+      },
+      "id": "b7c5eb40-1914-4fea-9d6b-c44cff6c2545",
+      "name": "08 | Tulis treatments",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        784,
+        1088
+      ],
+      "disabled": false,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "GANTI_CREDENTIAL",
+          "name": "sheet personal"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "SELECT q.*, c.row_hash AS _hash FROM (SELECT price_id, final_treatment_type, pricing, effective_start_date::text AS effective_start_date, effective_end_date::text AS effective_end_date, applied_to, pricing_category, assurance_type, payment_methods, pricing_description FROM pj.sheet_pricing) q JOIN pj.sheet_changed('pricing') c ON c.row_id = q.price_id::text ORDER BY q.price_id;",
+        "options": {}
+      },
+      "id": "e69cdff7-b366-459b-8573-4e22881b4aed",
+      "name": "08 | Baca sheet_pricing",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        528,
+        1312
+      ],
+      "executeOnce": true,
+      "credentials": {
+        "postgres": {
+          "id": "GANTI_CREDENTIAL",
+          "name": "Postgres account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "matchingColumns": [
+            "price_id"
+          ],
+          "schema": [],
+          "value": {}
+        },
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "GANTI_GOOGLE_SHEET_ID"
+        },
+        "operation": "appendOrUpdate",
+        "options": {
+          "cellFormat": "RAW",
+          "handlingExtraData": "ignoreIt",
+          "locationDefine": {
+            "values": {
+              "firstDataRow": 4,
+              "headerRow": 3
+            }
+          },
+          "useAppend": false
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "pricing"
+        }
+      },
+      "id": "d873cd5b-bb9d-4675-8678-ce3ad87ce472",
+      "name": "08 | Tulis pricing",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        784,
+        1312
+      ],
+      "disabled": false,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "GANTI_CREDENTIAL",
+          "name": "sheet personal"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "SELECT q.*, c.row_hash AS _hash FROM (SELECT invoice_id, treatment_id, patient_id, doctor_id, date::text AS date, \"time\", final_treatment_type, discount, pricing, payment_type, payment_method, payment_status, invoice_status, subtotal, paid_at FROM pj.sheet_invoicing_log) q JOIN pj.sheet_changed('invoicing_log') c ON c.row_id = q.invoice_id::text ORDER BY q.invoice_id;",
+        "options": {}
+      },
+      "id": "d5f3dfeb-a551-4983-84ae-83a5db8ed916",
+      "name": "08 | Baca sheet_invoicing_log",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        528,
+        1520
+      ],
+      "executeOnce": true,
+      "credentials": {
+        "postgres": {
+          "id": "GANTI_CREDENTIAL",
+          "name": "Postgres account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "matchingColumns": [
+            "invoice_id"
+          ],
+          "schema": [],
+          "value": {}
+        },
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "GANTI_GOOGLE_SHEET_ID"
+        },
+        "operation": "appendOrUpdate",
+        "options": {
+          "cellFormat": "RAW",
+          "handlingExtraData": "ignoreIt",
+          "locationDefine": {
+            "values": {
+              "firstDataRow": 4,
+              "headerRow": 3
+            }
+          },
+          "useAppend": false
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "invoicing_log"
+        }
+      },
+      "id": "b7dbe54f-def9-461c-8282-a478016e5d0e",
+      "name": "08 | Tulis invoicing_log",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        784,
+        1520
+      ],
+      "disabled": false,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "GANTI_CREDENTIAL",
+          "name": "sheet personal"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "SELECT q.*, c.row_hash AS _hash FROM (SELECT log_id, tanggal_event::text AS tanggal_event, \"time\", workflow, patient_id, jenis, ringkasan FROM pj.sheet_audit_log) q JOIN pj.sheet_changed('audit_log') c ON c.row_id = q.log_id::text ORDER BY q.log_id;",
+        "options": {}
+      },
+      "id": "fa92c57d-3a92-4f26-899b-bc849fce636f",
+      "name": "08 | Baca sheet_audit_log",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        528,
+        1744
+      ],
+      "executeOnce": true,
+      "credentials": {
+        "postgres": {
+          "id": "GANTI_CREDENTIAL",
+          "name": "Postgres account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "matchingColumns": [
+            "log_id"
+          ],
+          "schema": [],
+          "value": {}
+        },
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "GANTI_GOOGLE_SHEET_ID"
+        },
+        "operation": "appendOrUpdate",
+        "options": {
+          "cellFormat": "RAW",
+          "handlingExtraData": "ignoreIt",
+          "locationDefine": {
+            "values": {
+              "firstDataRow": 4,
+              "headerRow": 3
+            }
+          },
+          "useAppend": false
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "audit_log"
+        }
+      },
+      "id": "19d28ddf-2435-469b-a2bb-48c673b3671f",
+      "name": "08 | Tulis audit_log",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        784,
+        1744
+      ],
+      "disabled": false,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "GANTI_CREDENTIAL",
+          "name": "sheet personal"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "SELECT q.*, c.row_hash AS _hash FROM (SELECT patient_id, aarrr_stage, total_pendapatan, kunjungan_terakhir::text AS kunjungan_terakhir, jadwal_recall::text AS jadwal_recall, recall_jatuh_tempo, jumlah_chat, chat_keluhan, nps_score, patient_name, total_booking, kunjungan_selesai, no_show, terdaftar FROM pj.sheet_patient_journey) q JOIN pj.sheet_changed('patient_journey') c ON c.row_id = q.patient_id::text ORDER BY q.patient_id;",
+        "options": {}
+      },
+      "id": "6425fa5d-6899-4274-b09c-84641c04635f",
+      "name": "08 | Baca sheet_patient_journey",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        528,
+        1968
+      ],
+      "executeOnce": true,
+      "credentials": {
+        "postgres": {
+          "id": "GANTI_CREDENTIAL",
+          "name": "Postgres account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "matchingColumns": [
+            "patient_id"
+          ],
+          "schema": [],
+          "value": {}
+        },
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "GANTI_GOOGLE_SHEET_ID"
+        },
+        "operation": "appendOrUpdate",
+        "options": {
+          "cellFormat": "RAW",
+          "handlingExtraData": "ignoreIt",
+          "locationDefine": {
+            "values": {
+              "firstDataRow": 4,
+              "headerRow": 3
+            }
+          },
+          "useAppend": false
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "patient_journey"
+        }
+      },
+      "id": "bae31969-3aa1-4d3f-907b-9e58a7d13c59",
+      "name": "08 | Tulis patient_journey",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        784,
+        1968
+      ],
+      "disabled": false,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "GANTI_CREDENTIAL",
+          "name": "sheet personal"
+        }
+      }
+    },
+    {
+      "id": "b7f6e433-82a8-494e-83bb-2a8917463f29",
+      "name": "08 | Ada perubahan patients?",
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.2,
+      "position": [
+        656,
+        304
+      ],
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "has-hash-patients",
+              "leftValue": "={{ $json._hash }}",
+              "operator": {
+                "operation": "exists",
+                "singleValue": true,
+                "type": "string"
+              },
+              "rightValue": ""
+            }
+          ],
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          }
+        },
+        "options": {}
+      },
+      "notes": "Lewati kalau tidak ada baris baru/berubah (Postgres bisa mengeluarkan item kosong)."
+    },
+    {
+      "id": "f14ab3ef-e79d-4885-a56b-ee58f886e38f",
+      "name": "08 | Tandai patients tersinkron",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        1040,
+        208
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "options": {
+          "queryReplacement": "={{ [JSON.stringify($('08 | Baca sheet_patients').all().map(i => ({ id: String(i.json.patient_id), h: i.json._hash })))] }}"
+        },
+        "query": "SELECT pj.sheet_mark_synced('patients', $1::jsonb) AS ditandai;"
+      },
+      "notes": "Catat sidik jari baris yang barusan ditulis, supaya 15 menit lagi tidak ditulis ulang.",
+      "executeOnce": true,
+      "credentials": {
+        "postgres": {
+          "id": "GANTI_CREDENTIAL",
+          "name": "Postgres account"
+        }
+      }
+    },
+    {
+      "id": "25a90171-c9aa-451c-baf0-c24f5395d391",
+      "name": "08 | Ada perubahan doctors?",
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.2,
+      "position": [
+        656,
+        528
+      ],
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "has-hash-doctors",
+              "leftValue": "={{ $json._hash }}",
+              "operator": {
+                "operation": "exists",
+                "singleValue": true,
+                "type": "string"
+              },
+              "rightValue": ""
+            }
+          ],
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          }
+        },
+        "options": {}
+      },
+      "notes": "Lewati kalau tidak ada baris baru/berubah (Postgres bisa mengeluarkan item kosong)."
+    },
+    {
+      "id": "add96655-5eeb-4be9-9946-4686b66d11d5",
+      "name": "08 | Tandai doctors tersinkron",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        1040,
+        432
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "options": {
+          "queryReplacement": "={{ [JSON.stringify($('08 | Baca sheet_doctors').all().map(i => ({ id: String(i.json.doctor_id), h: i.json._hash })))] }}"
+        },
+        "query": "SELECT pj.sheet_mark_synced('doctors', $1::jsonb) AS ditandai;"
+      },
+      "notes": "Catat sidik jari baris yang barusan ditulis, supaya 15 menit lagi tidak ditulis ulang.",
+      "executeOnce": true,
+      "credentials": {
+        "postgres": {
+          "id": "GANTI_CREDENTIAL",
+          "name": "Postgres account"
+        }
+      }
+    },
+    {
+      "id": "37a0f135-768d-4df3-8cb6-7c8871908aab",
+      "name": "08 | Ada perubahan doctor_schedule?",
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.2,
+      "position": [
+        656,
+        736
+      ],
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "has-hash-doctor_schedule",
+              "leftValue": "={{ $json._hash }}",
+              "operator": {
+                "operation": "exists",
+                "singleValue": true,
+                "type": "string"
+              },
+              "rightValue": ""
+            }
+          ],
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          }
+        },
+        "options": {}
+      },
+      "notes": "Lewati kalau tidak ada baris baru/berubah (Postgres bisa mengeluarkan item kosong)."
+    },
+    {
+      "id": "6927c458-0891-4479-a23b-9db677ea67a8",
+      "name": "08 | Tandai doctor_schedule tersinkron",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        1040,
+        640
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "options": {
+          "queryReplacement": "={{ [JSON.stringify($('08 | Baca sheet_doctor_schedule').all().map(i => ({ id: String(i.json.doctor_schedule_id), h: i.json._hash })))] }}"
+        },
+        "query": "SELECT pj.sheet_mark_synced('doctor_schedule', $1::jsonb) AS ditandai;"
+      },
+      "notes": "Catat sidik jari baris yang barusan ditulis, supaya 15 menit lagi tidak ditulis ulang.",
+      "executeOnce": true,
+      "credentials": {
+        "postgres": {
+          "id": "GANTI_CREDENTIAL",
+          "name": "Postgres account"
+        }
+      }
+    },
+    {
+      "id": "ee8b8ab8-b70c-418b-b4d3-139d1535a8bb",
+      "name": "08 | Ada perubahan patient_schedule?",
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.2,
+      "position": [
+        656,
+        960
+      ],
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "has-hash-patient_schedule",
+              "leftValue": "={{ $json._hash }}",
+              "operator": {
+                "operation": "exists",
+                "singleValue": true,
+                "type": "string"
+              },
+              "rightValue": ""
+            }
+          ],
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          }
+        },
+        "options": {}
+      },
+      "notes": "Lewati kalau tidak ada baris baru/berubah (Postgres bisa mengeluarkan item kosong)."
+    },
+    {
+      "id": "73137f79-20d6-4cb3-a9e9-a6aeea024490",
+      "name": "08 | Tandai patient_schedule tersinkron",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        1040,
+        864
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "options": {
+          "queryReplacement": "={{ [JSON.stringify($('08 | Baca sheet_patient_schedule').all().map(i => ({ id: String(i.json.booking_id), h: i.json._hash })))] }}"
+        },
+        "query": "SELECT pj.sheet_mark_synced('patient_schedule', $1::jsonb) AS ditandai;"
+      },
+      "notes": "Catat sidik jari baris yang barusan ditulis, supaya 15 menit lagi tidak ditulis ulang.",
+      "executeOnce": true,
+      "credentials": {
+        "postgres": {
+          "id": "GANTI_CREDENTIAL",
+          "name": "Postgres account"
+        }
+      }
+    },
+    {
+      "id": "4737e348-9b21-41cc-a82c-af6286496b94",
+      "name": "08 | Ada perubahan treatments?",
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.2,
+      "position": [
+        656,
+        1184
+      ],
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "has-hash-treatments",
+              "leftValue": "={{ $json._hash }}",
+              "operator": {
+                "operation": "exists",
+                "singleValue": true,
+                "type": "string"
+              },
+              "rightValue": ""
+            }
+          ],
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          }
+        },
+        "options": {}
+      },
+      "notes": "Lewati kalau tidak ada baris baru/berubah (Postgres bisa mengeluarkan item kosong)."
+    },
+    {
+      "id": "ed2259d9-31dc-446e-b5d2-2dccdf3a6856",
+      "name": "08 | Tandai treatments tersinkron",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        1040,
+        1088
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "options": {
+          "queryReplacement": "={{ [JSON.stringify($('08 | Baca sheet_treatments').all().map(i => ({ id: String(i.json.treatment_id), h: i.json._hash })))] }}"
+        },
+        "query": "SELECT pj.sheet_mark_synced('treatments', $1::jsonb) AS ditandai;"
+      },
+      "notes": "Catat sidik jari baris yang barusan ditulis, supaya 15 menit lagi tidak ditulis ulang.",
+      "executeOnce": true,
+      "credentials": {
+        "postgres": {
+          "id": "GANTI_CREDENTIAL",
+          "name": "Postgres account"
+        }
+      }
+    },
+    {
+      "id": "c7851367-1701-4710-a7ff-d5d66fbe9657",
+      "name": "08 | Ada perubahan pricing?",
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.2,
+      "position": [
+        656,
+        1408
+      ],
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "has-hash-pricing",
+              "leftValue": "={{ $json._hash }}",
+              "operator": {
+                "operation": "exists",
+                "singleValue": true,
+                "type": "string"
+              },
+              "rightValue": ""
+            }
+          ],
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          }
+        },
+        "options": {}
+      },
+      "notes": "Lewati kalau tidak ada baris baru/berubah (Postgres bisa mengeluarkan item kosong)."
+    },
+    {
+      "id": "ad36e6ca-2a03-4ab2-b272-50cfcc0b42d0",
+      "name": "08 | Tandai pricing tersinkron",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        1040,
+        1312
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "options": {
+          "queryReplacement": "={{ [JSON.stringify($('08 | Baca sheet_pricing').all().map(i => ({ id: String(i.json.price_id), h: i.json._hash })))] }}"
+        },
+        "query": "SELECT pj.sheet_mark_synced('pricing', $1::jsonb) AS ditandai;"
+      },
+      "notes": "Catat sidik jari baris yang barusan ditulis, supaya 15 menit lagi tidak ditulis ulang.",
+      "executeOnce": true,
+      "credentials": {
+        "postgres": {
+          "id": "GANTI_CREDENTIAL",
+          "name": "Postgres account"
+        }
+      }
+    },
+    {
+      "id": "e5661645-42af-4206-9786-d9c7e66e776c",
+      "name": "08 | Ada perubahan invoicing_log?",
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.2,
+      "position": [
+        656,
+        1616
+      ],
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "has-hash-invoicing_log",
+              "leftValue": "={{ $json._hash }}",
+              "operator": {
+                "operation": "exists",
+                "singleValue": true,
+                "type": "string"
+              },
+              "rightValue": ""
+            }
+          ],
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          }
+        },
+        "options": {}
+      },
+      "notes": "Lewati kalau tidak ada baris baru/berubah (Postgres bisa mengeluarkan item kosong)."
+    },
+    {
+      "id": "e1bd09c1-6423-4176-b4e2-b7bad2217978",
+      "name": "08 | Tandai invoicing_log tersinkron",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        1040,
+        1520
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "options": {
+          "queryReplacement": "={{ [JSON.stringify($('08 | Baca sheet_invoicing_log').all().map(i => ({ id: String(i.json.invoice_id), h: i.json._hash })))] }}"
+        },
+        "query": "SELECT pj.sheet_mark_synced('invoicing_log', $1::jsonb) AS ditandai;"
+      },
+      "notes": "Catat sidik jari baris yang barusan ditulis, supaya 15 menit lagi tidak ditulis ulang.",
+      "executeOnce": true,
+      "credentials": {
+        "postgres": {
+          "id": "GANTI_CREDENTIAL",
+          "name": "Postgres account"
+        }
+      }
+    },
+    {
+      "id": "04610f3e-8bb3-4b48-b0ab-135690a27362",
+      "name": "08 | Ada perubahan audit_log?",
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.2,
+      "position": [
+        656,
+        1840
+      ],
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "has-hash-audit_log",
+              "leftValue": "={{ $json._hash }}",
+              "operator": {
+                "operation": "exists",
+                "singleValue": true,
+                "type": "string"
+              },
+              "rightValue": ""
+            }
+          ],
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          }
+        },
+        "options": {}
+      },
+      "notes": "Lewati kalau tidak ada baris baru/berubah (Postgres bisa mengeluarkan item kosong)."
+    },
+    {
+      "id": "37eb237a-413e-4082-aa89-1ed8f798ba37",
+      "name": "08 | Tandai audit_log tersinkron",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        1040,
+        1744
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "options": {
+          "queryReplacement": "={{ [JSON.stringify($('08 | Baca sheet_audit_log').all().map(i => ({ id: String(i.json.log_id), h: i.json._hash })))] }}"
+        },
+        "query": "SELECT pj.sheet_mark_synced('audit_log', $1::jsonb) AS ditandai;"
+      },
+      "notes": "Catat sidik jari baris yang barusan ditulis, supaya 15 menit lagi tidak ditulis ulang.",
+      "executeOnce": true,
+      "credentials": {
+        "postgres": {
+          "id": "GANTI_CREDENTIAL",
+          "name": "Postgres account"
+        }
+      }
+    },
+    {
+      "id": "d5779799-77dd-4d2b-b71c-46b6996aa19c",
+      "name": "08 | Ada perubahan patient_journey?",
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.2,
+      "position": [
+        656,
+        2064
+      ],
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "has-hash-patient_journey",
+              "leftValue": "={{ $json._hash }}",
+              "operator": {
+                "operation": "exists",
+                "singleValue": true,
+                "type": "string"
+              },
+              "rightValue": ""
+            }
+          ],
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          }
+        },
+        "options": {}
+      },
+      "notes": "Lewati kalau tidak ada baris baru/berubah (Postgres bisa mengeluarkan item kosong)."
+    },
+    {
+      "id": "f0269868-c8c7-4a38-8253-e4fe0af50424",
+      "name": "08 | Tandai patient_journey tersinkron",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        1040,
+        1968
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "options": {
+          "queryReplacement": "={{ [JSON.stringify($('08 | Baca sheet_patient_journey').all().map(i => ({ id: String(i.json.patient_id), h: i.json._hash })))] }}"
+        },
+        "query": "SELECT pj.sheet_mark_synced('patient_journey', $1::jsonb) AS ditandai;"
+      },
+      "notes": "Catat sidik jari baris yang barusan ditulis, supaya 15 menit lagi tidak ditulis ulang.",
+      "executeOnce": true,
+      "credentials": {
+        "postgres": {
+          "id": "GANTI_CREDENTIAL",
+          "name": "Postgres account"
+        }
+      }
+    }
+  ],
+  "meta": {
+    "aiBuilderAssisted": true,
+    "builderVariant": "mcp"
+  },
+  "pinData": {}
+}

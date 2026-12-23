@@ -1,0 +1,1658 @@
+{
+  "id": "H0MZXipf9Iqaj9TG",
+  "name": "PJ - Tahap 3 - Rencana Perawatan & Pembayaran",
+  "active": false,
+  "isArchived": false,
+  "versionId": "ff9dcb89-34d0-4d04-99b4-983c47390a1d",
+  "createdAt": "2026-10-21T11:54:24.449Z",
+  "updatedAt": "2026-12-07T15:40:51.185Z",
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": true,
+    "errorWorkflow": "kQVaDhH2dRTxILj2",
+    "timezone": "Asia/Jakarta",
+    "saveDataErrorExecution": "all",
+    "saveDataSuccessExecution": "none"
+  },
+  "tags": [],
+  "description": "Tahap 3: form kunjungan/pelunasan/koreksi, ringkasan perawatan AI, dan HITL 1 dokter Approve/Revisi/Reject.",
+  "connections": {
+    "04 | Cek antrean ringkasan": {
+      "main": [
+        [
+          {
+            "node": "04 | Klaim treatment untuk diringkas",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "04 | Klaim treatment untuk diringkas": {
+      "main": [
+        [
+          {
+            "node": "04 | Buka hasil database",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "04 | Buka hasil database": {
+      "main": [
+        [
+          {
+            "node": "04 | Ada treatment?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "04 | Ada treatment?": {
+      "main": [
+        [
+          {
+            "node": "04 | Panggil SUB AI Service",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "04 | Panggil SUB AI Service": {
+      "main": [
+        [
+          {
+            "node": "04 | Ringkasan AI valid?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "04 | Ringkasan AI valid?": {
+      "main": [
+        [
+          {
+            "node": "04 | Simpan ringkasan dan minta review",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "04 | AI gagal - kembalikan ke antrean + alert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "05 | Dokter - review ringkasan": {
+      "main": [
+        [
+          {
+            "node": "05 | Dokter memilih Approve?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "05 | Dokter memilih Approve?": {
+      "main": [
+        [
+          {
+            "node": "05 | APPROVE - buka gerbang ringkasan",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "05 | Dokter memilih Revisi?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "05 | Dokter memilih Revisi?": {
+      "main": [
+        [
+          {
+            "node": "05 | REVISI - antrekan versi baru",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "05 | REJECT - hentikan ringkasan",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "03 | Ambil appointment hari ini": {
+      "main": [
+        [
+          {
+            "node": "03 | Ada appointment hari ini?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "03 | Ada appointment hari ini?": {
+      "main": [
+        [
+          {
+            "node": "03 | Aksi check-in?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "03 | Tidak ada appointment hari ini",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "03 | Aksi check-in?": {
+      "main": [
+        [
+          {
+            "node": "03 | Pilih pasien (check-in)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "03 | Pilih pasien dan isi tindakan",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "03 | Pilih pasien (check-in)": {
+      "main": [
+        [
+          {
+            "node": "03 | Catat check-in",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "03 | Pilih pasien dan isi tindakan": {
+      "main": [
+        [
+          {
+            "node": "03 | Simpan kunjungan selesai",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "03 | Catat check-in": {
+      "main": [
+        [
+          {
+            "node": "03 | Selesai - kunjungan",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "03 | Simpan kunjungan selesai": {
+      "main": [
+        [
+          {
+            "node": "03 | Selesai - kunjungan",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "03 | Form pelunasan - mulai": {
+      "main": [
+        [
+          {
+            "node": "03 | Ambil tagihan belum lunas",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "03 | Ambil tagihan belum lunas": {
+      "main": [
+        [
+          {
+            "node": "03 | Ada tagihan?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "03 | Ada tagihan?": {
+      "main": [
+        [
+          {
+            "node": "03 | Pilih tagihan",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "03 | Tidak ada tagihan",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "03 | Pilih tagihan": {
+      "main": [
+        [
+          {
+            "node": "03 | Catat lunas dan buat kuitansi",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "03 | Catat lunas dan buat kuitansi": {
+      "main": [
+        [
+          {
+            "node": "03 | Selesai - pelunasan",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "03 | Form koreksi dokter - login": {
+      "main": [
+        [
+          {
+            "node": "03 | Ambil kunjungan pasien dokter ini",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "03 | Ambil kunjungan pasien dokter ini": {
+      "main": [
+        [
+          {
+            "node": "03 | Ada kunjungan?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "03 | Ada kunjungan?": {
+      "main": [
+        [
+          {
+            "node": "03 | Pilih kunjungan dan koreksi",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "03 | Tidak ada kunjungan",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "03 | Pilih kunjungan dan koreksi": {
+      "main": [
+        [
+          {
+            "node": "03 | Simpan koreksi dan minta review baru",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "03 | Simpan koreksi dan minta review baru": {
+      "main": [
+        [
+          {
+            "node": "03 | Selesai - koreksi",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "03 | Form kunjungan - pilih aksi": {
+      "main": [
+        [
+          {
+            "node": "03 | Aksi walk-in?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "03 | Aksi walk-in?": {
+      "main": [
+        [
+          {
+            "node": "03 | Ambil status dokter jam ini",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "03 | Ambil appointment hari ini",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "03 | Ambil status dokter jam ini": {
+      "main": [
+        [
+          {
+            "node": "03 | Data pasien walk-in",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "03 | Data pasien walk-in": {
+      "main": [
+        [
+          {
+            "node": "03 | Daftarkan walk-in",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "03 | Daftarkan walk-in": {
+      "main": [
+        [
+          {
+            "node": "03 | Selesai - walk-in",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "id": "2278000b-e1c6-47a0-9055-769949ca9b59",
+      "name": "BAGIAN - Form staf: kunjungan, pelunasan, koreksi dokter",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -40,
+        120
+      ],
+      "parameters": {
+        "content": "### Form staf: kunjungan, pelunasan, koreksi dokter",
+        "color": 7,
+        "width": 900,
+        "height": 120
+      }
+    },
+    {
+      "id": "9848d86e-9fba-4624-b60f-5bd4782f71ef",
+      "name": "04 | Cek antrean ringkasan",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        1400
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "*/1 * * * *"
+            }
+          ]
+        }
+      },
+      "notes": "Satu treatment per menit; pending_generation diklaim dengan SKIP LOCKED."
+    },
+    {
+      "id": "ae776dd3-f3fe-4d56-ae86-f6b5108edbf7",
+      "name": "04 | Klaim treatment untuk diringkas",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        300,
+        1400
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "SELECT pj.claim_summary() AS payload;",
+        "options": {}
+      },
+      "notes": "Lease 10 menit memungkinkan recovery jika eksekusi terhenti. Tidak mengambil data identitas pasien.",
+      "credentials": {
+        "postgres": {
+          "id": "GANTI_CREDENTIAL",
+          "name": "Postgres account"
+        }
+      }
+    },
+    {
+      "id": "0913f523-eb1d-45b9-b579-c52c5bd367b3",
+      "name": "04 | Buka hasil database",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        600,
+        1400
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return $input.all().map(i => ({json:i.json.payload}));"
+      },
+      "notes": "Mengubah kolom payload JSONB dari PostgreSQL menjadi data item. Tidak menjalankan keputusan bisnis."
+    },
+    {
+      "id": "06522c82-e9f9-4f05-836e-4be07cf39cac",
+      "name": "04 | Ada treatment?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        900,
+        1400
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "db293455-8e6a-4866-a82b-935371c00397",
+              "leftValue": "={{ $json.route }}",
+              "rightValue": "ai",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "notes": "False: antrean kosong."
+    },
+    {
+      "id": "1d228863-ebdd-4305-aaa0-54d37726d54f",
+      "name": "04 | Simpan ringkasan dan minta review",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        1780,
+        1300
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "SELECT pj.act_summary($1::jsonb) AS payload;",
+        "options": {
+          "queryReplacement": "={{ [JSON.stringify($json)] }}"
+        }
+      },
+      "notes": "act_summary: simpan versi ringkasan, buat approval_request pending, kirim ringkasan + tautan n8n Form ke dokter penanggung jawab. Belum dikirim ke pasien.",
+      "credentials": {
+        "postgres": {
+          "id": "GANTI_CREDENTIAL",
+          "name": "Postgres account"
+        }
+      }
+    },
+    {
+      "id": "ff3b620c-4589-41fe-8738-7f56cf67b1a8",
+      "name": "04 | Panggil SUB AI Service",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.3,
+      "position": [
+        1200,
+        1400
+      ],
+      "parameters": {
+        "source": "database",
+        "workflowId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "0TVyKbcB7wmvQb8C",
+          "cachedResultName": "PJ4 - SUB AI Service"
+        },
+        "mode": "each",
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      },
+      "notes": "Input: task, ai_input, groq_model serta konteks lokal. Output: konteks yang sama + result, ai_ok, error. Tunggu hasil sebelum menulis database."
+    },
+    {
+      "id": "de1fd262-4b8f-4a8a-abbd-0af3293eaee4",
+      "name": "04 | Ringkasan AI valid?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1500,
+        1400
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "f94b58aa-ad1d-4ff6-8edb-9f0cb0bc8c92",
+              "leftValue": "={{ $json.ai_ok ? \"yes\" : \"no\" }}",
+              "rightValue": "yes",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "notes": "Keputusan di n8n: ringkasan valid -> minta review dokter; gagal -> fallback."
+    },
+    {
+      "id": "97190679-d5ae-4854-8bdb-3e97ad3b2d7d",
+      "name": "04 | AI gagal - kembalikan ke antrean + alert",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        1780,
+        1500
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "SELECT pj.act_ai_fallback($1::jsonb) AS payload;",
+        "options": {
+          "queryReplacement": "={{ [JSON.stringify($json)] }}"
+        }
+      },
+      "notes": "act_ai_fallback (task=summary): status kembali pending_generation, alert admin, maksimal 3 percobaan.",
+      "credentials": {
+        "postgres": {
+          "id": "GANTI_CREDENTIAL",
+          "name": "Postgres account"
+        }
+      }
+    },
+    {
+      "id": "6669cb41-de0d-4d20-a274-5164a5ec80a0",
+      "name": "BAGIAN - Ringkasan AI (Groq) -> minta review dokter",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -40,
+        1120
+      ],
+      "parameters": {
+        "content": "### Ringkasan AI (Groq) -> minta review dokter",
+        "color": 7,
+        "width": 900,
+        "height": 120
+      }
+    },
+    {
+      "id": "a93ae89d-cf41-439c-bdec-2b4d3c55c4b9",
+      "name": "05 | Dokter - review ringkasan",
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.2,
+      "position": [
+        0,
+        2060
+      ],
+      "parameters": {
+        "authentication": "basicAuth",
+        "formTitle": "Dokter - review ringkasan",
+        "formDescription": "Khusus staf berwenang. Gunakan data dummy. Token/referensi dicocokkan kembali di database.",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "token",
+              "fieldType": "text",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "reviewer_id",
+              "fieldType": "text",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "keputusan",
+              "fieldType": "dropdown",
+              "requiredField": true,
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Approve"
+                  },
+                  {
+                    "option": "Revisi"
+                  },
+                  {
+                    "option": "Reject"
+                  }
+                ]
+              }
+            },
+            {
+              "fieldLabel": "catatan_revisi",
+              "fieldType": "textarea",
+              "requiredField": false
+            },
+            {
+              "fieldLabel": "doctor_pin",
+              "fieldType": "password",
+              "requiredField": true
+            }
+          ]
+        },
+        "responseMode": "lastNode",
+        "options": {
+          "path": "pj-review"
+        }
+      },
+      "webhookId": "cc91c6fc-65d0-4bb0-b607-67df45af82d4",
+      "notes": "Form native n8n. Pasang Basic Auth. Proses baru berjalan setelah manusia mengirim form; tidak ada approval otomatis.",
+      "credentials": {
+        "httpBasicAuth": {
+          "id": "GANTI_CREDENTIAL",
+          "name": "9router"
+        }
+      }
+    },
+    {
+      "id": "6dd59bf9-39f3-430e-9fcd-d9a15fa2f1ec",
+      "name": "05 | Dokter memilih Approve?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        300,
+        2060
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "790d0563-fdb9-49ee-b35a-a3ce7c275cf6",
+              "leftValue": "={{ $json.keputusan }}",
+              "rightValue": "Approve",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "notes": "True: verifikasi dokter/token/versi kemudian kirim ringkasan. False: cek revisi."
+    },
+    {
+      "id": "2392b49b-c437-44fe-bae0-c0771c31cba5",
+      "name": "05 | Dokter memilih Revisi?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        600,
+        2060
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "d712a0f9-7016-4819-9ca8-e47e87f8ee2a",
+              "leftValue": "={{ $json.keputusan }}",
+              "rightValue": "Revisi",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "notes": "Revisi wajib catatan. Versi baru tetap pending dan menunggu review ulang."
+    },
+    {
+      "id": "f9881916-e5a2-4106-875d-3bbd902936a3",
+      "name": "05 | APPROVE - buka gerbang ringkasan",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        600,
+        2280
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "SELECT pj.review_approve($1::jsonb) AS payload;",
+        "options": {
+          "queryReplacement": "={{ [JSON.stringify($json)] }}"
+        }
+      },
+      "notes": "review_approve: PIN individual, token, reviewer, expiry, dan versi diperiksa; ringkasan dikirim ke pasien.",
+      "credentials": {
+        "postgres": {
+          "id": "GANTI_CREDENTIAL",
+          "name": "Postgres account"
+        }
+      }
+    },
+    {
+      "id": "3cc395ff-f637-4282-a9e5-2747a2bf920b",
+      "name": "05 | REVISI - antrekan versi baru",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        900,
+        2060
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "SELECT pj.review_revise($1::jsonb) AS payload;",
+        "options": {
+          "queryReplacement": "={{ [JSON.stringify($json)] }}"
+        }
+      },
+      "notes": "review_revise: token lama ditutup; catatan revisi dipakai AI pada generasi baru, lalu dokter review ulang.",
+      "credentials": {
+        "postgres": {
+          "id": "GANTI_CREDENTIAL",
+          "name": "Postgres account"
+        }
+      }
+    },
+    {
+      "id": "4f2dc5a1-5530-4093-89fe-e4cabcf68141",
+      "name": "05 | REJECT - hentikan ringkasan",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        900,
+        2280
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "SELECT pj.review_reject($1::jsonb) AS payload;",
+        "options": {
+          "queryReplacement": "={{ [JSON.stringify($json)] }}"
+        }
+      },
+      "notes": "review_reject: tidak ada pesan ringkasan ke pasien.",
+      "credentials": {
+        "postgres": {
+          "id": "GANTI_CREDENTIAL",
+          "name": "Postgres account"
+        }
+      }
+    },
+    {
+      "id": "6b180529-c171-4e9b-baf1-e0fe7a975920",
+      "name": "BAGIAN - HITL 1: dokter Approve / Revisi / Reject",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -40,
+        1880
+      ],
+      "parameters": {
+        "content": "### HITL 1: dokter Approve / Revisi / Reject",
+        "color": 7,
+        "width": 900,
+        "height": 120
+      }
+    },
+    {
+      "id": "578093e9-060e-45a2-9b4d-c0c6cf5ba23c",
+      "name": "BACA - PJ4 - Tahap 3 - Rencana Perawatan & Pembayaran",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -40,
+        -320
+      ],
+      "parameters": {
+        "content": "## Tahap 3 - Rencana Perawatan & Pembayaran\n1. Form kunjungan (n8n Form): tindakan, catatan, rencana, biaya, jadwal kontrol -> `visit` (recall langsung tersimpan). Lunas -> kuitansi PDF diantrekan (dibuat di Infra: Google Docs -> PDF -> Drive -> Gmail).\n2. Tiap menit: SUB AI menyusun ringkasan bahasa awam -> IF valid `act_summary` (link review ke dokter) / gagal `act_ai_fallback`.\n3. HITL 1: form dokter (Basic Auth + PIN) -> `review_approve` (kirim ke pasien) / `review_revise` (versi baru, review ulang) / `review_reject`.\n\n**SETUP:** Settings > Error Workflow = PJ4 - Error Handler.",
+        "width": 1300,
+        "height": 300
+      }
+    },
+    {
+      "id": "05b77610-27b9-4c50-9619-cdbb912d662c",
+      "name": "03 | Form kunjungan - pilih aksi",
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.2,
+      "position": [
+        0,
+        300
+      ],
+      "parameters": {
+        "authentication": "basicAuth",
+        "formDescription": "Khusus staf klinik. Check-in/tindakan: pilih pasien dari appointment hari ini. Walk-in: daftarkan pasien yang datang tanpa booking.",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Aksi",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Pasien datang (check-in)"
+                  },
+                  {
+                    "option": "Tindakan selesai"
+                  },
+                  {
+                    "option": "Pasien walk-in (tanpa booking)"
+                  }
+                ]
+              },
+              "fieldType": "dropdown",
+              "requiredField": true
+            }
+          ]
+        },
+        "formTitle": "Kunjungan pasien hari ini",
+        "options": {
+          "appendAttribution": false,
+          "buttonLabel": "Lanjut",
+          "path": "pj-kunjungan"
+        }
+      },
+      "notes": "Langkah 1: staf memilih aksi. Daftar pasien diambil dari database di langkah berikutnya, jadi staf tidak perlu mengetik ID.",
+      "webhookId": "b99d218b-33d0-4771-8ca4-dffade0828f0",
+      "credentials": {
+        "httpBasicAuth": {
+          "id": "GANTI_CREDENTIAL",
+          "name": "9router"
+        }
+      }
+    },
+    {
+      "id": "b972ae63-6339-4927-a3a7-c158f63b374d",
+      "name": "03 | Ambil appointment hari ini",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        260,
+        300
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "options": {},
+        "query": "SELECT id, label FROM pj.form_appointments_today();"
+      },
+      "notes": "Appointment aktif hari ini (booked/confirmed). Label mudah dibaca: jam | pasien | dokter | layanan.",
+      "alwaysOutputData": true,
+      "credentials": {
+        "postgres": {
+          "id": "GANTI_CREDENTIAL",
+          "name": "Postgres account"
+        }
+      }
+    },
+    {
+      "id": "817d64c1-f00e-4ff2-9f5e-5f2b57ab47ff",
+      "name": "03 | Ada appointment hari ini?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        520,
+        300
+      ],
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "ixini?",
+              "leftValue": "={{ $json.id ? 'yes' : 'no' }}",
+              "operator": {
+                "operation": "equals",
+                "type": "string"
+              },
+              "rightValue": "yes"
+            }
+          ],
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          }
+        },
+        "options": {}
+      },
+      "executeOnce": true
+    },
+    {
+      "id": "c68e8646-09b2-4dbc-9691-2ab3a044a302",
+      "name": "03 | Aksi check-in?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        780,
+        300
+      ],
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "ck-in?",
+              "leftValue": "={{ $('03 | Form kunjungan - pilih aksi').first().json['Aksi'] === 'Pasien datang (check-in)' ? 'yes' : 'no' }}",
+              "operator": {
+                "operation": "equals",
+                "type": "string"
+              },
+              "rightValue": "yes"
+            }
+          ],
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          }
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "800aa3be-5e85-4960-b6c8-0e69f1d41d7f",
+      "name": "03 | Pilih pasien (check-in)",
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 2.5,
+      "position": [
+        1040,
+        200
+      ],
+      "parameters": {
+        "defineForm": "json",
+        "jsonOutput": "={{ JSON.stringify([ { fieldLabel: 'Pasien', fieldType: 'dropdown', requiredField: true, fieldOptions: { values: $('03 | Ambil appointment hari ini').all().map(i => ({ option: i.json.label }) ) } } ]) }}",
+        "operation": "page",
+        "options": {
+          "buttonLabel": "Simpan check-in",
+          "formDescription": "Pilih pasien yang sudah datang.",
+          "formTitle": "Check-in pasien"
+        }
+      },
+      "webhookId": "d340c5dc-b2dd-4513-9c5a-4daa6ed1f9b3"
+    },
+    {
+      "id": "adc3c597-7848-421c-861a-7e114a479027",
+      "name": "03 | Pilih pasien dan isi tindakan",
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 2.5,
+      "position": [
+        1040,
+        400
+      ],
+      "parameters": {
+        "defineForm": "json",
+        "jsonOutput": "={{ JSON.stringify([ { fieldLabel: 'Pasien', fieldType: 'dropdown', requiredField: true, fieldOptions: { values: $('03 | Ambil appointment hari ini').all().map(i => ({ option: i.json.label }) ) } }, { fieldLabel: 'Tindakan', fieldType: 'dropdown', multiselect: true, requiredField: true, fieldOptions: { values: [ { option: 'pemeriksaan rutin' }, { option: 'scaling' }, { option: 'tambal gigi' }, { option: 'cabut gigi' }, { option: 'perawatan saluran akar' }, { option: 'behel' } ] } }, { fieldLabel: 'Catatan dokter', fieldType: 'textarea' }, { fieldLabel: 'Rencana perawatan lanjutan', fieldType: 'textarea' }, { fieldLabel: 'Total biaya (Rp)', fieldType: 'number', requiredField: true }, { fieldLabel: 'Status pembayaran', fieldType: 'dropdown', requiredField: true, fieldOptions: { values: [ { option: 'Lunas' }, { option: 'Belum lunas' } ] } }, { fieldLabel: 'Perlu kontrol?', fieldType: 'dropdown', requiredField: true, fieldOptions: { values: [ { option: 'Ya' }, { option: 'Tidak' } ] } }, { fieldLabel: 'Tanggal kontrol', fieldType: 'date' }, { fieldLabel: 'Estimasi biaya lanjutan (Rp)', fieldType: 'number' } ]) }}",
+        "operation": "page",
+        "options": {
+          "buttonLabel": "Simpan kunjungan",
+          "formDescription": "Diisi dokter/perawat setelah tindakan. Tindakan boleh lebih dari satu. Jika perlu kontrol, isi tanggal kontrol (menjadi jadwal recall pasien).",
+          "formTitle": "Tindakan selesai"
+        }
+      },
+      "webhookId": "f37af302-78d7-4d9e-adc3-30640e76dd6c"
+    },
+    {
+      "id": "c64c3a14-c6bb-437e-bc20-818e4f03a227",
+      "name": "03 | Catat check-in",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        1300,
+        200
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "options": {
+          "queryReplacement": "={{ [JSON.stringify({appointment_id: $('03 | Ambil appointment hari ini').all().find(i => i.json.label === $json['Pasien'])?.json.id, aksi: 'hadir'})] }}"
+        },
+        "query": "SELECT pj.visit($1::jsonb) AS payload;"
+      },
+      "notes": "pj.visit aksi hadir: catat waktu datang, pasien aman dari status no-show.",
+      "onError": "continueRegularOutput",
+      "credentials": {
+        "postgres": {
+          "id": "GANTI_CREDENTIAL",
+          "name": "Postgres account"
+        }
+      }
+    },
+    {
+      "id": "5010549f-0c59-4cc1-8f51-228e8087437d",
+      "name": "03 | Simpan kunjungan selesai",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        1300,
+        400
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "options": {
+          "queryReplacement": "={{ [JSON.stringify({appointment_id: $('03 | Ambil appointment hari ini').all().find(i => i.json.label === $json['Pasien'])?.json.id, aksi: 'selesai', tindakan: [].concat($json['Tindakan'] || []).join(', '), catatan: $json['Catatan dokter'] || '', rencana_lanjutan: $json['Rencana perawatan lanjutan'] || '', biaya: $json['Total biaya (Rp)'], status_pembayaran: $json['Status pembayaran'] === 'Lunas' ? 'lunas' : 'belum_lunas', perlu_kontrol: $json['Perlu kontrol?'] === 'Ya' ? 'ya' : 'tidak', jadwal_kontrol: $json['Tanggal kontrol'] || '', estimasi_biaya_lanjutan: ($json['Estimasi biaya lanjutan (Rp)'] ?? '') === '' ? '' : String($json['Estimasi biaya lanjutan (Rp)'])})] }}"
+        },
+        "query": "SELECT pj.visit($1::jsonb) AS payload;"
+      },
+      "notes": "pj.visit aksi selesai: status completed, treatment tersimpan, jadwal_recall diisi, ringkasan AI masuk antrean (HITL 1), kuitansi diantrekan jika lunas.",
+      "onError": "continueRegularOutput",
+      "credentials": {
+        "postgres": {
+          "id": "GANTI_CREDENTIAL",
+          "name": "Postgres account"
+        }
+      }
+    },
+    {
+      "id": "b7117159-cbd1-4eba-bde3-b3b2620298b4",
+      "name": "03 | Selesai - kunjungan",
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 2.5,
+      "position": [
+        1560,
+        300
+      ],
+      "parameters": {
+        "completionMessage": "={{ $json.error ? ('Data belum tersimpan: ' + $json.error) : ($json.payload?.action === 'attendance' ? 'Kehadiran pasien sudah tercatat.' : 'Kunjungan tersimpan. Ringkasan perawatan sedang disusun AI dan akan dikirim ke dokter untuk direview sebelum diteruskan ke pasien.') }}",
+        "completionTitle": "={{ $json.error ? 'Belum tersimpan' : 'Tersimpan' }}",
+        "operation": "completion",
+        "respondWith": "text"
+      },
+      "webhookId": "a6aeff6f-193c-4998-9951-a9c83530722f"
+    },
+    {
+      "id": "b12dc0c9-d084-40a6-b98c-26b36f99bb58",
+      "name": "03 | Tidak ada appointment hari ini",
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 2.5,
+      "position": [
+        780,
+        480
+      ],
+      "parameters": {
+        "completionMessage": "Belum ada appointment aktif (booked/confirmed) untuk hari ini.",
+        "completionTitle": "Tidak ada appointment",
+        "operation": "completion",
+        "respondWith": "text"
+      },
+      "webhookId": "346ed8c7-3dd4-45c0-9837-f2f4f8b6d24f"
+    },
+    {
+      "id": "ae7976f4-42de-45d9-82da-e3d5397f29e9",
+      "name": "03 | Form pelunasan - mulai",
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.2,
+      "position": [
+        0,
+        680
+      ],
+      "parameters": {
+        "authentication": "basicAuth",
+        "formDescription": "Khusus kasir. Pilih metode pembayaran, lalu pilih tagihan yang dilunasi.",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Metode pembayaran",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Tunai"
+                  },
+                  {
+                    "option": "Debit/Kredit"
+                  },
+                  {
+                    "option": "QRIS"
+                  },
+                  {
+                    "option": "Transfer"
+                  }
+                ]
+              },
+              "fieldType": "dropdown",
+              "requiredField": true
+            }
+          ]
+        },
+        "formTitle": "Pelunasan pembayaran",
+        "options": {
+          "appendAttribution": false,
+          "buttonLabel": "Lanjut",
+          "path": "pj-payment"
+        }
+      },
+      "webhookId": "c563c078-5843-4b55-a9aa-a3818679f222",
+      "credentials": {
+        "httpBasicAuth": {
+          "id": "GANTI_CREDENTIAL",
+          "name": "9router"
+        }
+      }
+    },
+    {
+      "id": "7e5ea53c-01ab-4368-b859-7560bd5e7a21",
+      "name": "03 | Ambil tagihan belum lunas",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        260,
+        680
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "options": {},
+        "query": "SELECT id, label FROM pj.form_unpaid();"
+      },
+      "alwaysOutputData": true,
+      "credentials": {
+        "postgres": {
+          "id": "GANTI_CREDENTIAL",
+          "name": "Postgres account"
+        }
+      }
+    },
+    {
+      "id": "d6a89638-c2fb-4942-9f6c-65d0fecaaffc",
+      "name": "03 | Ada tagihan?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        520,
+        680
+      ],
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "gihan?",
+              "leftValue": "={{ $json.id ? 'yes' : 'no' }}",
+              "operator": {
+                "operation": "equals",
+                "type": "string"
+              },
+              "rightValue": "yes"
+            }
+          ],
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          }
+        },
+        "options": {}
+      },
+      "executeOnce": true
+    },
+    {
+      "id": "b5c082bf-92ad-49ad-88a6-5f49c39ecaae",
+      "name": "03 | Pilih tagihan",
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 2.5,
+      "position": [
+        780,
+        620
+      ],
+      "parameters": {
+        "defineForm": "json",
+        "jsonOutput": "={{ JSON.stringify([ { fieldLabel: 'Tagihan', fieldType: 'dropdown', requiredField: true, fieldOptions: { values: $('03 | Ambil tagihan belum lunas').all().map(i => ({ option: i.json.label }) ) } } ]) }}",
+        "operation": "page",
+        "options": {
+          "buttonLabel": "Tandai lunas",
+          "formTitle": "Pilih tagihan"
+        }
+      },
+      "webhookId": "32b5704f-b7ba-4025-989b-19ff049877ef"
+    },
+    {
+      "id": "69dbc3fe-12db-4261-bce1-53a766e2422f",
+      "name": "03 | Catat lunas dan buat kuitansi",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        1040,
+        620
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "options": {
+          "queryReplacement": "={{ [JSON.stringify({appointment_id: $('03 | Ambil tagihan belum lunas').all().find(i => i.json.label === $json['Tagihan'])?.json.id, metode: $('03 | Form pelunasan - mulai').first().json['Metode pembayaran']})] }}"
+        },
+        "query": "SELECT pj.payment($1::jsonb) AS payload;"
+      },
+      "notes": "pj.payment: status lunas, kuitansi PDF diantrekan (dibuat di Infra).",
+      "onError": "continueRegularOutput",
+      "credentials": {
+        "postgres": {
+          "id": "GANTI_CREDENTIAL",
+          "name": "Postgres account"
+        }
+      }
+    },
+    {
+      "id": "14f476a3-d9f6-4744-9f91-24efd3de972e",
+      "name": "03 | Selesai - pelunasan",
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 2.5,
+      "position": [
+        1300,
+        620
+      ],
+      "parameters": {
+        "completionMessage": "={{ $json.error ? ('Data belum tersimpan: ' + $json.error) : 'Pembayaran tercatat lunas. Kuitansi PDF akan dikirim ke Telegram dan/atau email pasien.' }}",
+        "completionTitle": "={{ $json.error ? 'Belum tersimpan' : 'Lunas' }}",
+        "operation": "completion",
+        "respondWith": "text"
+      },
+      "webhookId": "bc6e7ced-424f-4fa0-adaf-ef85f5e4883c"
+    },
+    {
+      "id": "ce5cae01-e2b3-4935-acdf-6c20dbafc33c",
+      "name": "03 | Tidak ada tagihan",
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 2.5,
+      "position": [
+        780,
+        780
+      ],
+      "parameters": {
+        "completionMessage": "Semua kunjungan sudah lunas.",
+        "completionTitle": "Tidak ada tagihan",
+        "operation": "completion",
+        "respondWith": "text"
+      },
+      "webhookId": "f9070afd-c6ae-4657-a938-96e3eb2ad4bc"
+    },
+    {
+      "id": "a8e2c982-5200-41d9-956c-ecba64db5dd1",
+      "name": "03 | Form koreksi dokter - login",
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.2,
+      "position": [
+        0,
+        960
+      ],
+      "parameters": {
+        "authentication": "basicAuth",
+        "formDescription": "Khusus dokter. Pilih nama Anda dan masukkan PIN pribadi.",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Dokter",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "drg. Surya (DRG-SURYA)"
+                  },
+                  {
+                    "option": "drg. Angga (DRG-ANGGA)"
+                  },
+                  {
+                    "option": "drg. Chandra (DRG-CHANDRA)"
+                  },
+                  {
+                    "option": "drg. Vivi (DRG-VIVI)"
+                  }
+                ]
+              },
+              "fieldType": "dropdown",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "PIN dokter",
+              "fieldType": "password",
+              "requiredField": true
+            }
+          ]
+        },
+        "formTitle": "Koreksi catatan klinis",
+        "options": {
+          "appendAttribution": false,
+          "buttonLabel": "Lanjut",
+          "path": "pj-correction"
+        }
+      },
+      "webhookId": "c9cbefb0-852c-4f1b-87fb-78499275ac6f",
+      "credentials": {
+        "httpBasicAuth": {
+          "id": "GANTI_CREDENTIAL",
+          "name": "9router"
+        }
+      }
+    },
+    {
+      "id": "c30b2f32-efa6-452b-8244-4f1afea307af",
+      "name": "03 | Ambil kunjungan pasien dokter ini",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        260,
+        960
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "options": {
+          "queryReplacement": "={{ [(($('03 | Form koreksi dokter - login').first().json['Dokter'] || '').match(/\\(([^)]+)\\)$/) || [])[1] || ''] }}"
+        },
+        "query": "SELECT id, label FROM pj.form_doctor_visits($1);"
+      },
+      "notes": "Hanya kunjungan yang ditangani dokter ini.",
+      "alwaysOutputData": true,
+      "credentials": {
+        "postgres": {
+          "id": "GANTI_CREDENTIAL",
+          "name": "Postgres account"
+        }
+      }
+    },
+    {
+      "id": "b85e6f4f-4f7c-4f8f-b1cd-7ff6549c70de",
+      "name": "03 | Ada kunjungan?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        520,
+        960
+      ],
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "ungan?",
+              "leftValue": "={{ $json.id ? 'yes' : 'no' }}",
+              "operator": {
+                "operation": "equals",
+                "type": "string"
+              },
+              "rightValue": "yes"
+            }
+          ],
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          }
+        },
+        "options": {}
+      },
+      "executeOnce": true
+    },
+    {
+      "id": "b76c12af-e0e8-4865-a734-3b2a60c4936c",
+      "name": "03 | Pilih kunjungan dan koreksi",
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 2.5,
+      "position": [
+        780,
+        900
+      ],
+      "parameters": {
+        "defineForm": "json",
+        "jsonOutput": "={{ JSON.stringify([ { fieldLabel: 'Kunjungan', fieldType: 'dropdown', requiredField: true, fieldOptions: { values: $('03 | Ambil kunjungan pasien dokter ini').all().map(i => ({ option: i.json.label }) ) } }, { fieldLabel: 'Catatan dokter', fieldType: 'textarea', requiredField: true }, { fieldLabel: 'Rencana perawatan lanjutan', fieldType: 'textarea', requiredField: true }, { fieldLabel: 'Perlu kontrol?', fieldType: 'dropdown', requiredField: true, fieldOptions: { values: [ { option: 'Ya' }, { option: 'Tidak' } ] } }, { fieldLabel: 'Tanggal kontrol', fieldType: 'date' }, { fieldLabel: 'Estimasi biaya lanjutan (Rp)', fieldType: 'number' } ]) }}",
+        "operation": "page",
+        "options": {
+          "buttonLabel": "Simpan koreksi",
+          "formDescription": "Catatan lama disimpan sebagai riwayat. Ringkasan baru akan disusun ulang dan perlu Anda review lagi.",
+          "formTitle": "Koreksi catatan"
+        }
+      },
+      "webhookId": "7bbe75c3-2a76-4229-9523-bcf628aa84aa"
+    },
+    {
+      "id": "11819123-d370-4761-8850-4746434004a4",
+      "name": "03 | Simpan koreksi dan minta review baru",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        1040,
+        900
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "options": {
+          "queryReplacement": "={{ [JSON.stringify({appointment_id: $('03 | Ambil kunjungan pasien dokter ini').all().find(i => i.json.label === $json['Kunjungan'])?.json.id, reviewer_id: (($('03 | Form koreksi dokter - login').first().json['Dokter'] || '').match(/\\(([^)]+)\\)$/) || [])[1] || '', doctor_pin: $('03 | Form koreksi dokter - login').first().json['PIN dokter'], catatan: $json['Catatan dokter'], rencana_lanjutan: $json['Rencana perawatan lanjutan'], perlu_kontrol: $json['Perlu kontrol?'] === 'Ya' ? 'ya' : 'tidak', jadwal_kontrol: $json['Tanggal kontrol'] || '', estimasi_biaya_lanjutan: ($json['Estimasi biaya lanjutan (Rp)'] ?? '') === '' ? '' : String($json['Estimasi biaya lanjutan (Rp)'])})] }}"
+        },
+        "query": "SELECT pj.correct_visit($1::jsonb) AS payload;"
+      },
+      "notes": "pj.correct_visit: cek PIN dokter, simpan snapshot lama, tutup token review lama, ringkasan baru perlu review ulang.",
+      "onError": "continueRegularOutput",
+      "credentials": {
+        "postgres": {
+          "id": "GANTI_CREDENTIAL",
+          "name": "Postgres account"
+        }
+      }
+    },
+    {
+      "id": "96f6dddd-3798-4d10-80d3-40c3e98f78b9",
+      "name": "03 | Selesai - koreksi",
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 2.5,
+      "position": [
+        1300,
+        900
+      ],
+      "parameters": {
+        "completionMessage": "={{ $json.error ? (String($json.error).includes('PIN') ? 'PIN dokter salah. Silakan ulangi.' : 'Data belum tersimpan: ' + $json.error) : 'Koreksi tersimpan. Ringkasan baru akan disusun dan dikirim ke Anda untuk direview.' }}",
+        "completionTitle": "={{ $json.error ? 'Belum tersimpan' : 'Koreksi tersimpan' }}",
+        "operation": "completion",
+        "respondWith": "text"
+      },
+      "webhookId": "ab6d3565-df7a-4ed4-9362-16ba4b628e77"
+    },
+    {
+      "id": "a42e8942-9951-405a-844e-65e5848e8240",
+      "name": "03 | Tidak ada kunjungan",
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 2.5,
+      "position": [
+        780,
+        1060
+      ],
+      "parameters": {
+        "completionMessage": "Belum ada kunjungan selesai yang ditangani dokter ini.",
+        "completionTitle": "Tidak ada kunjungan",
+        "operation": "completion",
+        "respondWith": "text"
+      },
+      "webhookId": "d7af0efa-f0d0-4d19-b052-c5ff9153b71d"
+    },
+    {
+      "id": "20e6dd85-27a4-4785-a5c3-7734e068b981",
+      "name": "03 | Aksi walk-in?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        130,
+        300
+      ],
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "walkin",
+              "leftValue": "={{ $json['Aksi'] === 'Pasien walk-in (tanpa booking)' ? 'yes' : 'no' }}",
+              "operator": {
+                "operation": "equals",
+                "type": "string"
+              },
+              "rightValue": "yes"
+            }
+          ],
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          }
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "6fee631d-6919-4591-82c6-e2b708304494",
+      "name": "03 | Ambil status dokter jam ini",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        400,
+        60
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "options": {},
+        "query": "SELECT * FROM pj.walkin_doctors();"
+      },
+      "credentials": {
+        "postgres": {
+          "id": "GANTI_CREDENTIAL",
+          "name": "Postgres account"
+        }
+      }
+    },
+    {
+      "id": "eb5a0736-3dba-4be4-a372-10080aceb901",
+      "name": "03 | Data pasien walk-in",
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 2.5,
+      "position": [
+        660,
+        60
+      ],
+      "parameters": {
+        "defineForm": "json",
+        "jsonOutput": "={{ JSON.stringify([ { fieldLabel: 'Nama pasien', fieldType: 'text', requiredField: true }, { fieldLabel: 'No HP', fieldType: 'text', requiredField: true, placeholder: '08xxxxxxxxxx' }, { fieldLabel: 'Email (opsional, untuk kuitansi)', fieldType: 'email' }, { fieldLabel: 'Layanan', fieldType: 'dropdown', requiredField: true, fieldOptions: { values: [ { option: 'pemeriksaan rutin' }, { option: 'scaling' }, { option: 'tambal gigi' }, { option: 'cabut gigi' }, { option: 'perawatan saluran akar' }, { option: 'behel' } ] } }, { fieldLabel: 'Dokter', fieldType: 'dropdown', requiredField: true, fieldOptions: { values: $('03 | Ambil status dokter jam ini').all().map(i => ({ option: i.json.label }) ) } } ]) }}",
+        "operation": "page",
+        "options": {
+          "buttonLabel": "Daftarkan",
+          "formDescription": "Pasien datang tanpa booking. Jika nomor HP sudah terdaftar, data lama dipakai. Pasien langsung tercatat hadir.",
+          "formTitle": "Pasien walk-in"
+        }
+      },
+      "webhookId": "185b2617-1aaa-4429-b5f7-96261afa1d79"
+    },
+    {
+      "id": "55ad48be-22ae-4fe9-96cf-9cf236018f2e",
+      "name": "03 | Daftarkan walk-in",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        920,
+        60
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "options": {
+          "queryReplacement": "={{ [JSON.stringify({ nama: $json['Nama pasien'], no_hp: $json['No HP'], email: $json['Email (opsional, untuk kuitansi)'] || '', layanan: $json['Layanan'], dokter: $json['Dokter'] })] }}"
+        },
+        "query": "SELECT pj.walkin($1::jsonb) AS payload;"
+      },
+      "onError": "continueRegularOutput",
+      "credentials": {
+        "postgres": {
+          "id": "GANTI_CREDENTIAL",
+          "name": "Postgres account"
+        }
+      }
+    },
+    {
+      "id": "4914172e-c8e9-44f6-9ac7-be34243279c3",
+      "name": "03 | Selesai - walk-in",
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 2.5,
+      "position": [
+        1180,
+        60
+      ],
+      "parameters": {
+        "completionMessage": "={{ $json.error ? ('Data belum tersimpan: ' + (String($json.error.message || $json.error).match(/(Nama dan nomor HP[^\\n]*|Layanan tidak dikenal|Dokter tidak dikenal|Format email tidak valid|Pasien ini sudah punya appointment hari ini[^\\n]*|Dokter sedang ada pasien terjadwal[^\\n]*)/) || [String($json.error.message || $json.error)])[0]) : $json.payload.pesan }}",
+        "completionTitle": "={{ $json.error ? 'Belum tersimpan' : 'Walk-in tercatat' }}",
+        "operation": "completion",
+        "respondWith": "text"
+      },
+      "webhookId": "786a35d4-6dcd-4e24-8a69-77fff6b2be6f"
+    }
+  ],
+  "pinData": {},
+  "meta": {
+    "aiBuilderAssisted": true,
+    "builderVariant": "mcp"
+  }
+}

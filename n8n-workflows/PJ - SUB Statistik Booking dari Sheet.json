@@ -1,0 +1,125 @@
+{
+  "id": "4xDZ7cZ1IhuFEm6W",
+  "name": "PJ - SUB Statistik Booking dari Sheet",
+  "active": false,
+  "isArchived": false,
+  "versionId": "0d96ff2f-2084-4139-944e-2af7c1c2fa6d",
+  "createdAt": "2026-12-07T07:45:52.110Z",
+  "updatedAt": "2026-12-07T07:45:52.110Z",
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": true
+  },
+  "tags": [],
+  "description": "Dipanggil Admin Agent (Tahap 1): baca tab patient_schedule di Sheet PJ4 (read-only), hitung jumlah booking per rentang tanggal. Tidak menulis apa pun.",
+  "connections": {
+    "Terima rentang tanggal": {
+      "main": [
+        [
+          {
+            "node": "Baca tab patient_schedule",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Baca tab patient_schedule": {
+      "main": [
+        [
+          {
+            "node": "Hitung statistik booking",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "id": "9c5ec545-ad38-482e-874f-88ea4da98b99",
+      "name": "Terima rentang tanggal",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "inputSource": "workflowInputs",
+        "workflowInputs": {
+          "values": [
+            {
+              "name": "tanggal_awal",
+              "type": "string"
+            },
+            {
+              "name": "tanggal_akhir",
+              "type": "string"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "5bd531e4-29a0-4814-ad15-2b1a6647accb",
+      "name": "Baca tab patient_schedule",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        224,
+        0
+      ],
+      "parameters": {
+        "resource": "sheet",
+        "operation": "read",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "GANTI_GOOGLE_SHEET_ID",
+          "cachedResultName": "PJ4 Dashboard Klinik Gigi"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "patient_schedule"
+        },
+        "options": {
+          "outputFormatting": {
+            "values": {
+              "general": "UNFORMATTED_VALUE",
+              "date": "SERIAL_NUMBER"
+            }
+          }
+        }
+      },
+      "executeOnce": true,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "GANTI_CREDENTIAL",
+          "name": "sheet personal"
+        }
+      }
+    },
+    {
+      "id": "0ca97190-f5e6-4aaa-8101-34d6e36ebfcf",
+      "name": "Hitung statistik booking",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        448,
+        0
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const inp = $('Terima rentang tanggal').first().json;\nconst HARI = ['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];\nconst BLN = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];\nconst pad = n => String(n).padStart(2, '0');\n// Tanggal Sheets (nomor seri sejak 30 Des 1899) -> 'YYYY-MM-DD'\nfunction serialToISO(v) {\n  if (v === null || v === undefined || v === '') return null;\n  if (typeof v === 'number') {\n    const d = new Date(Date.UTC(1899, 11, 30) + Math.floor(v) * 86400000);\n    return d.getUTCFullYear() + '-' + pad(d.getUTCMonth() + 1) + '-' + pad(d.getUTCDate());\n  }\n  const s = String(v).trim();\n  let m = s.match(/^(\\d{4})-(\\d{2})-(\\d{2})/);\n  if (m) return m[1] + '-' + m[2] + '-' + m[3];\n  m = s.match(/^(\\d{1,2})\\/(\\d{1,2})\\/(\\d{4})/); // M/d/yyyy\n  if (m) return m[3] + '-' + pad(m[1]) + '-' + pad(m[2]);\n  return null;\n}\nfunction label(iso) {\n  const [y, mo, d] = iso.split('-').map(Number);\n  const dt = new Date(Date.UTC(y, mo - 1, d));\n  return HARI[dt.getUTCDay()] + ', ' + pad(d) + ' ' + BLN[mo - 1] + ' ' + y;\n}\nfunction parseIn(s) {\n  const t = String(s || '').trim();\n  return serialToISO(t) || null;\n}\nconst todayWIB = new Date(Date.now() + 7 * 3600000).toISOString().slice(0, 10);\nlet d1 = parseIn(inp.tanggal_awal) || todayWIB;\nlet d2 = parseIn(inp.tanggal_akhir) || d1;\nif (d2 < d1) d2 = d1;\n\nconst rows = $input.all().map(i => i.json).filter(r => r.booking_id);\nconst inRange = rows.filter(r => { const t = serialToISO(r.booking_date); return t && t >= d1 && t <= d2; });\nconst aktif = inRange.filter(r => String(r.status_booking || '') !== 'rescheduled');\nconst count = (arr, f) => { const m = {}; for (const r of arr) { const k = f(r) || '-'; m[k] = (m[k] || 0) + 1; } return m; };\nconst fmt = m => Object.entries(m).sort((a, b) => b[1] - a[1] || String(a[0]).localeCompare(String(b[0]))).map(([k, n]) => k + ' ' + n).join(', ') || '-';\nconst hariRentang = Math.round((Date.parse(d2) - Date.parse(d1)) / 86400000) + 1;\nlet hariTxt, judulRinci;\nif (hariRentang <= 31) {\n  judulRinci = 'Per hari';\n  const perHari = count(aktif, r => serialToISO(r.booking_date));\n  hariTxt = Object.keys(perHari).sort().map(k => '  ' + label(k) + ': ' + perHari[k]).join('\\n');\n} else {\n  judulRinci = 'Per bulan';\n  const perBulan = count(aktif, r => serialToISO(r.booking_date).slice(0, 7));\n  hariTxt = Object.keys(perBulan).sort().map(k => '  ' + BLN[Number(k.slice(5, 7)) - 1] + ' ' + k.slice(0, 4) + ': ' + perBulan[k]).join('\\n');\n}\nconst dibuat = rows.filter(r => { const t = serialToISO(r.submit_date); return t && t >= d1 && t <= d2; }).length;\nconst unik = new Set(aktif.map(r => r.patient_id)).size;\nconst tanggalData = rows.map(r => serialToISO(r.booking_date)).filter(Boolean).sort();\n\nconst hasil = 'Statistik booking ' + label(d1) + (d2 !== d1 ? ' s/d ' + label(d2) : '') + ' (sumber: Google Sheet tab patient_schedule, berdasarkan tanggal jadwal)\\n'\n  + '- Total booking: ' + aktif.length + ' (pasien unik: ' + unik + ')\\n'\n  + '- Per status: ' + fmt(count(aktif, r => r.status_booking)) + '\\n'\n  + '- Per sumber: ' + fmt(count(aktif, r => r.sumber)) + '\\n'\n  + '- Per dokter: ' + fmt(count(aktif, r => r.doctor_name || r.doctor_id)) + '\\n'\n  + '- ' + judulRinci + ':' + (hariTxt ? '\\n' + hariTxt : ' -') + '\\n'\n  + '- Dipindah jadwal (rescheduled, tidak dihitung di total): ' + (inRange.length - aktif.length) + '\\n'\n  + '- Booking yang DIBUAT pada rentang ini (tanggal pesan): ' + dibuat + '\\n'\n  + '- Data Sheet mencakup jadwal ' + (tanggalData.length ? label(tanggalData[0]) + ' s/d ' + label(tanggalData[tanggalData.length - 1]) : '-') + ' (' + rows.length + ' baris)';\nreturn [{ json: { hasil } }];\n"
+      }
+    }
+  ],
+  "pinData": {},
+  "meta": {
+    "aiBuilderAssisted": true,
+    "builderVariant": "mcp"
+  }
+}

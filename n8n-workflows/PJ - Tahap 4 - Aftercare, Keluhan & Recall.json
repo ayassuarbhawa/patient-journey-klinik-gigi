@@ -1,0 +1,350 @@
+{
+  "id": "7DHHFai0iTgD2ZZk",
+  "name": "PJ - Tahap 4 - Aftercare, Keluhan & Recall",
+  "active": false,
+  "isArchived": false,
+  "versionId": "da0c544c-0876-4740-ac8e-b04a8e9f861e",
+  "createdAt": "2026-10-21T11:53:15.042Z",
+  "updatedAt": "2026-12-07T08:16:23.219Z",
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": true,
+    "errorWorkflow": "kQVaDhH2dRTxILj2",
+    "timezone": "Asia/Jakarta",
+    "saveDataErrorExecution": "none",
+    "saveDataSuccessExecution": "none"
+  },
+  "tags": [],
+  "description": "Tahap 4: check-in aftercare H+1, recall jatuh tempo, HITL 2 respons dokter jaga dan terbit ulang token review.",
+  "connections": {
+    "02 | Aftercare H+1": {
+      "main": [
+        [
+          {
+            "node": "02 | Proses aftercare",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "02 | Recall jatuh tempo": {
+      "main": [
+        [
+          {
+            "node": "02 | Proses recall",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "06 | Dokter jaga - respons aftercare": {
+      "main": [
+        [
+          {
+            "node": "06 | Validasi dokter dan antrekan respons asli",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "06 | Terbitkan ulang review kedaluwarsa": {
+      "main": [
+        [
+          {
+            "node": "06 | Token baru untuk dokter yang sama",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "id": "f41e1017-6cd9-48bc-8fd1-b960ecdc8f7b",
+      "name": "02 | Aftercare H+1",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        300
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 10 * * *"
+            }
+          ]
+        }
+      },
+      "notes": "Tindakan cabut gigi/perawatan saluran akar sehari sebelumnya."
+    },
+    {
+      "id": "49310480-339e-4c19-b1ae-c96d94baba61",
+      "name": "02 | Proses aftercare",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        300,
+        300
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "SELECT pj.job_aftercare_checkin() AS payload;",
+        "options": {}
+      },
+      "notes": "job_aftercare_checkin: check-in Telegram H+1 untuk cabut gigi / perawatan saluran akar.",
+      "credentials": {
+        "postgres": {
+          "id": "GANTI_CREDENTIAL",
+          "name": "Postgres account"
+        }
+      }
+    },
+    {
+      "id": "4ad8b7d5-70c1-44a2-b4b8-e13c0fca1a12",
+      "name": "02 | Recall jatuh tempo",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        520
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 11 * * *"
+            }
+          ]
+        }
+      },
+      "notes": "Ajakan booking untuk jadwal_recall yang sudah tiba, dedup per tanggal recall."
+    },
+    {
+      "id": "df59f875-b577-4b38-ade1-301e2cc7ff25",
+      "name": "02 | Proses recall",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        300,
+        520
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "SELECT pj.job_recall() AS payload;",
+        "options": {}
+      },
+      "notes": "job_recall: ajakan booking untuk jadwal_recall yang sudah tiba (dedup per tanggal recall).",
+      "credentials": {
+        "postgres": {
+          "id": "GANTI_CREDENTIAL",
+          "name": "Postgres account"
+        }
+      }
+    },
+    {
+      "id": "03a8b3dc-229f-44d6-a6f6-eef45173e037",
+      "name": "BAGIAN - Check-in H+1 dan recall jatuh tempo",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -40,
+        120
+      ],
+      "parameters": {
+        "content": "### Check-in H+1 dan recall jatuh tempo",
+        "color": 7,
+        "width": 900,
+        "height": 120
+      }
+    },
+    {
+      "id": "12063207-d85a-44e8-ada3-144a0649d4ea",
+      "name": "06 | Dokter jaga - respons aftercare",
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.2,
+      "position": [
+        0,
+        900
+      ],
+      "parameters": {
+        "authentication": "basicAuth",
+        "formTitle": "Dokter jaga - respons aftercare",
+        "formDescription": "Khusus staf berwenang. Gunakan data dummy. Token/referensi dicocokkan kembali di database.",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "token",
+              "fieldType": "text",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "reviewer_id",
+              "fieldType": "text",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "respons_dokter",
+              "fieldType": "textarea",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "doctor_pin",
+              "fieldType": "password",
+              "requiredField": true
+            }
+          ]
+        },
+        "responseMode": "lastNode",
+        "options": {
+          "path": "pj-aftercare-response"
+        }
+      },
+      "webhookId": "37dd3808-f8ae-4d2d-986e-744e0dc0f368",
+      "notes": "Form native n8n. Pasang Basic Auth. Proses baru berjalan setelah manusia mengirim form; tidak ada approval otomatis.",
+      "credentials": {
+        "httpBasicAuth": {
+          "id": "GANTI_CREDENTIAL",
+          "name": "9router"
+        }
+      }
+    },
+    {
+      "id": "f058cd86-fe23-434e-8186-9357a5c5bf0c",
+      "name": "06 | Validasi dokter dan antrekan respons asli",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        300,
+        900
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "SELECT pj.doctor_response($1::jsonb) AS payload;",
+        "options": {
+          "queryReplacement": "={{ [JSON.stringify($json)] }}"
+        }
+      },
+      "notes": "Token acak dan reviewer harus sesuai penugasan; respons diteruskan verbatim ke pasien. Ditangani_oleh diisi setelah dokter merespons.",
+      "credentials": {
+        "postgres": {
+          "id": "GANTI_CREDENTIAL",
+          "name": "Postgres account"
+        }
+      }
+    },
+    {
+      "id": "ca119d5c-5c80-4bdb-959f-fa19aed80cc8",
+      "name": "06 | Terbitkan ulang review kedaluwarsa",
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.2,
+      "position": [
+        0,
+        1120
+      ],
+      "parameters": {
+        "authentication": "basicAuth",
+        "formTitle": "06 | Terbitkan ulang review kedaluwarsa",
+        "formDescription": "Khusus dokter. Masukkan PIN pribadi Anda; jangan bagikan PIN atau token review.",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "token",
+              "fieldType": "text",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "reviewer_id",
+              "fieldType": "text",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "doctor_pin",
+              "fieldType": "password",
+              "requiredField": true
+            }
+          ]
+        },
+        "responseMode": "lastNode",
+        "options": {
+          "path": "pj-reissue"
+        }
+      },
+      "webhookId": "33a118e4-8224-45fd-bdce-631364815f38",
+      "notes": "Form native; jalur berikut hanya berjalan setelah submit manusia.",
+      "credentials": {
+        "httpBasicAuth": {
+          "id": "GANTI_CREDENTIAL",
+          "name": "9router"
+        }
+      }
+    },
+    {
+      "id": "ef9e92ac-fbb2-4321-8b53-3b36f3fda3b8",
+      "name": "06 | Token baru untuk dokter yang sama",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        300,
+        1120
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "SELECT pj.reissue_review($1::jsonb) AS payload;",
+        "options": {
+          "queryReplacement": "={{ [JSON.stringify($json)] }}"
+        }
+      },
+      "notes": "Tidak auto-approve, hanya mengirim tautan baru untuk token yang sudah expired.",
+      "credentials": {
+        "postgres": {
+          "id": "GANTI_CREDENTIAL",
+          "name": "Postgres account"
+        }
+      }
+    },
+    {
+      "id": "91bf22b5-a5e3-40c4-adcf-1d350235a610",
+      "name": "BAGIAN - HITL 2: respons dokter jaga",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -40,
+        720
+      ],
+      "parameters": {
+        "content": "### HITL 2: respons dokter jaga",
+        "color": 7,
+        "width": 900,
+        "height": 120
+      }
+    },
+    {
+      "id": "ddaf5f57-b5cd-4d97-ba00-53a3b4caf345",
+      "name": "BACA - PJ4 - Tahap 4 - Aftercare, Keluhan & Recall",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -40,
+        -320
+      ],
+      "parameters": {
+        "content": "## Tahap 4 - Aftercare, Keluhan & Recall\n- 10.00 `job_aftercare_checkin`: check-in Telegram H+1 untuk cabut gigi / perawatan saluran akar.\n- 11.00 `job_recall`: ajakan booking untuk jadwal_recall yang jatuh tempo.\n- HITL 2: dokter jaga menulis respons lewat form; diteruskan verbatim ke pasien.\n**Catatan:** balasan aftercare pasien diklasifikasi (red flag non-AI + Groq) dan dieskalasi di workflow **Tahap 1**, karena satu bot Telegram hanya boleh punya satu trigger.\n\n**SETUP:** Settings > Error Workflow = PJ4 - Error Handler.",
+        "width": 1300,
+        "height": 300
+      }
+    }
+  ],
+  "pinData": {},
+  "meta": {
+    "aiBuilderAssisted": true,
+    "builderVariant": "mcp"
+  }
+}

@@ -1,0 +1,446 @@
+{
+  "id": "cjGe8DTugEGMlUtB",
+  "name": "PJ - Tahap 5c - Tambah data baru ke Sheet kelompok",
+  "active": false,
+  "isArchived": false,
+  "versionId": "7d641025-120f-4bce-9a8f-8f0990928dfe",
+  "createdAt": "2026-12-01T14:51:19.548Z",
+  "updatedAt": "2026-12-07T08:15:39.981Z",
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": true
+  },
+  "tags": [],
+  "description": "Tiap 15 menit menambahkan data baru Supabase (pasien, booking, treatment, invoice) sebagai baris baru di tab kelompok, dengan ID dipetakan ke pola Sheet. Baris lama tidak diubah.",
+  "connections": {
+    "Tambah data baru tiap 15 menit": {
+      "main": [
+        [
+          {
+            "node": "Baca data baru patients",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Baca data baru patient_schedule",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Baca data baru treatments",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Baca data baru invoicing_log",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Baca data baru patients": {
+      "main": [
+        [
+          {
+            "node": "Tambah ke tab patients",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Baca data baru patient_schedule": {
+      "main": [
+        [
+          {
+            "node": "Tambah ke tab patient_schedule",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Baca data baru treatments": {
+      "main": [
+        [
+          {
+            "node": "Tambah ke tab treatments",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Baca data baru invoicing_log": {
+      "main": [
+        [
+          {
+            "node": "Tambah ke tab invoicing_log",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Jalankan manual": {
+      "main": [
+        [
+          {
+            "node": "Baca data baru patients",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Baca data baru patient_schedule",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Baca data baru treatments",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Baca data baru invoicing_log",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "id": "8bb383c8-e713-4263-acee-ec3fd9e1e78a",
+      "name": "Sticky Note 36e0d567",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -40,
+        -380
+      ],
+      "parameters": {
+        "content": "## Data baru Supabase -> tab kelompok (PJ4 Dashboard Klinik Gigi)\nHanya menambah baris BARU di bawah tab patients, patient_schedule, treatments, invoicing_log. ID dipetakan ke pola Sheet: PAT-001 -> PAT-3201, BKG-5069 -> BGK-14069, TRT-3004 -> TRT-11194, INV-2026-004 -> INV-2026-07194.\nBaris yang sudah ada (data kelompok + PAT-3201..3209, BGK-14001..14068, TRT-11191..11193, INV-2026-07191..07193) TIDAK pernah diubah: query hanya mengambil ID di atas batas itu. Baris yang ditambahkan workflow ini ikut diperbarui statusnya (upsert by ID).",
+        "width": 1000,
+        "height": 240
+      }
+    },
+    {
+      "id": "74cb13bd-ed47-494e-ae2a-f2579326278d",
+      "name": "Tambah data baru tiap 15 menit",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "*/15 * * * *"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "0db5154f-340b-42f8-9277-ac57dc422a14",
+      "name": "Baca data baru patients",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        300,
+        0
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "SELECT 'PAT-'||lpad((3200+substr(patient_id,5)::int)::text,4,'0') AS patient_id, patient_name, (628123456789010 + 3200 + substr(patient_id,5)::int)::text AS contact_info, membership, membership_id, discount, assurance, payment_type, coalesce(to_char(NULLIF(tanggal_kunjungan_terakhir::text,'')::date,'FMMM/FMDD/YYYY'),'') AS tanggal_kunjungan_terakhir, coalesce(to_char(NULLIF(jadwal_recall::text,'')::date,'FMMM/FMDD/YYYY'),'') AS jadwal_recall, coalesce(to_char(NULLIF(terdaftar::text,'')::date,'FMMM/FMDD/YYYY'),'') AS terdaftar, punya_telegram, punya_email FROM pj.sheet_patients WHERE substr(patient_id,5)::int >= 10 ORDER BY 1;",
+        "options": {}
+      },
+      "executeOnce": true,
+      "credentials": {
+        "postgres": {
+          "id": "GANTI_CREDENTIAL",
+          "name": "Postgres account"
+        }
+      }
+    },
+    {
+      "id": "c3037e52-1785-4890-82b7-4fa523e3d05d",
+      "name": "Tambah ke tab patients",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        600,
+        0
+      ],
+      "parameters": {
+        "resource": "sheet",
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "GANTI_GOOGLE_SHEET_ID"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "patients"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "schema": [],
+          "matchingColumns": [
+            "patient_id"
+          ]
+        },
+        "options": {
+          "cellFormat": "USER_ENTERED",
+          "locationDefine": {
+            "values": {
+              "headerRow": 1,
+              "firstDataRow": 2
+            }
+          },
+          "handlingExtraData": "ignoreIt"
+        }
+      },
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "GANTI_CREDENTIAL",
+          "name": "sheet personal"
+        }
+      }
+    },
+    {
+      "id": "9d0af25d-a407-4b88-bfea-fd2b08a90342",
+      "name": "Baca data baru patient_schedule",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        300,
+        200
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "SELECT 'BGK-'||(9000+substr(booking_id,5)::int) AS booking_id, coalesce(to_char(NULLIF(submit_date::text,'')::timestamp,'FMMM/FMDD/YYYY FMHH24:MI:SS'),'') AS submit_date, coalesce(to_char(NULLIF(booking_date::text,'')::date,'FMMM/FMDD/YYYY'),'') AS booking_date, 'PAT-'||lpad((3200+substr(patient_id,5)::int)::text,4,'0') AS patient_id, patient_name, doctor_id, doctor_name, status_booking, coalesce(to_char(NULLIF(booking_time::text,'')::time,'FMHH12:MI:SS AM'),'') AS booking_time, hari, selected_treatment, durasi_menit, sumber, hadir, keluhan, jumlah_keluhan, darurat, coalesce(to_char(NULLIF(reminder_h1::text,'')::timestamp,'FMMM/FMDD/YYYY FMHH24:MI:SS'),'') AS reminder_h1, coalesce(to_char(NULLIF(reminder_h2::text,'')::timestamp,'FMMM/FMDD/YYYY FMHH24:MI:SS'),'') AS reminder_h2, konfirmasi, coalesce(to_char(NULLIF(waktu_respon::text,'')::timestamp,'FMMM/FMDD/YYYY FMHH24:MI:SS'),'') AS waktu_respon, CASE WHEN coalesce(replaces_booking_id,'')='' THEN '' ELSE 'BGK-'||(9000+substr(replaces_booking_id,5)::int) END AS replaces_booking_id, coalesce(rating::text,'') AS rating, coalesce(sentimen,'') AS sentimen FROM pj.sheet_patient_schedule WHERE substr(booking_id,5)::int >= 5069 ORDER BY 1;",
+        "options": {}
+      },
+      "executeOnce": true,
+      "credentials": {
+        "postgres": {
+          "id": "GANTI_CREDENTIAL",
+          "name": "Postgres account"
+        }
+      }
+    },
+    {
+      "id": "178b6804-7b2b-4f9d-a9fc-aad21a18eb07",
+      "name": "Tambah ke tab patient_schedule",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        600,
+        200
+      ],
+      "parameters": {
+        "resource": "sheet",
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "GANTI_GOOGLE_SHEET_ID"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "patient_schedule"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "schema": [],
+          "matchingColumns": [
+            "booking_id"
+          ]
+        },
+        "options": {
+          "cellFormat": "USER_ENTERED",
+          "locationDefine": {
+            "values": {
+              "headerRow": 1,
+              "firstDataRow": 2
+            }
+          },
+          "handlingExtraData": "ignoreIt"
+        }
+      },
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "GANTI_CREDENTIAL",
+          "name": "sheet personal"
+        }
+      }
+    },
+    {
+      "id": "dd46ca8a-3b0e-476e-9330-a71bae845ba9",
+      "name": "Baca data baru treatments",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        300,
+        400
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "SELECT 'TRT-'||(8190+substr(treatment_id,5)::int) AS treatment_id, 'BGK-'||(9000+substr(booking_id,5)::int) AS booking_id, 'PAT-'||lpad((3200+substr(patient_id,5)::int)::text,4,'0') AS patient_id, doctor_id, coalesce(to_char(NULLIF(date::text,'')::date,'FMMM/FMDD/YYYY'),'') AS date, coalesce(to_char(NULLIF(\"time\"::text,'')::time,'FMHH12:MI:SS AM'),'') AS \"time\", selected_treatment, final_treatment_type, total_pricing, coalesce(to_char(NULLIF(jadwal_recall::text,'')::date,'FMMM/FMDD/YYYY'),'') AS jadwal_recall, coalesce(link_kuitansi,'') AS link_kuitansi, status_approval, coalesce(other_notes,'') AS other_notes, coalesce(rencana_lanjutan,'') AS rencana_lanjutan, coalesce(estimasi_biaya_lanjutan::text,'') AS estimasi_biaya_lanjutan, summary_version FROM pj.sheet_treatments WHERE substr(treatment_id,5)::int >= 3004 ORDER BY 1;",
+        "options": {}
+      },
+      "executeOnce": true,
+      "credentials": {
+        "postgres": {
+          "id": "GANTI_CREDENTIAL",
+          "name": "Postgres account"
+        }
+      }
+    },
+    {
+      "id": "91157233-30fb-4ac3-9d1e-d86e6ac45e36",
+      "name": "Tambah ke tab treatments",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        600,
+        400
+      ],
+      "parameters": {
+        "resource": "sheet",
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "GANTI_GOOGLE_SHEET_ID"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "treatments"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "schema": [],
+          "matchingColumns": [
+            "treatment_id"
+          ]
+        },
+        "options": {
+          "cellFormat": "USER_ENTERED",
+          "locationDefine": {
+            "values": {
+              "headerRow": 1,
+              "firstDataRow": 2
+            }
+          },
+          "handlingExtraData": "ignoreIt"
+        }
+      },
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "GANTI_CREDENTIAL",
+          "name": "sheet personal"
+        }
+      }
+    },
+    {
+      "id": "1ac47ff8-fabb-485c-b6f4-bc38a0f2bf37",
+      "name": "Baca data baru invoicing_log",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        300,
+        600
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "SELECT 'INV-2026-'||lpad((7190+substr(invoice_id,10)::int)::text,5,'0') AS invoice_id, 'TRT-'||(8190+substr(treatment_id,5)::int) AS treatment_id, 'PAT-'||lpad((3200+substr(patient_id,5)::int)::text,4,'0') AS patient_id, doctor_id, coalesce(to_char(NULLIF(date::text,'')::date,'FMMM/FMDD/YYYY'),'') AS date, coalesce(to_char(NULLIF(\"time\"::text,'')::time,'FMHH12:MI:SS AM'),'') AS \"time\", final_treatment_type, discount, pricing, payment_type, coalesce(payment_method,'') AS payment_method, payment_status, invoice_status, subtotal, coalesce(to_char(NULLIF(paid_at::text,'')::timestamp,'FMMM/FMDD/YYYY FMHH24:MI:SS'),'') AS paid_at FROM pj.sheet_invoicing_log WHERE substr(invoice_id,10)::int >= 4 ORDER BY 1;",
+        "options": {}
+      },
+      "executeOnce": true,
+      "credentials": {
+        "postgres": {
+          "id": "GANTI_CREDENTIAL",
+          "name": "Postgres account"
+        }
+      }
+    },
+    {
+      "id": "c7add6b6-ecec-4b41-846d-47316162b9d1",
+      "name": "Tambah ke tab invoicing_log",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        600,
+        600
+      ],
+      "parameters": {
+        "resource": "sheet",
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "GANTI_GOOGLE_SHEET_ID"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "invoicing_log"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "schema": [],
+          "matchingColumns": [
+            "invoice_id"
+          ]
+        },
+        "options": {
+          "cellFormat": "USER_ENTERED",
+          "locationDefine": {
+            "values": {
+              "headerRow": 1,
+              "firstDataRow": 2
+            }
+          },
+          "handlingExtraData": "ignoreIt"
+        }
+      },
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "GANTI_CREDENTIAL",
+          "name": "sheet personal"
+        }
+      }
+    },
+    {
+      "id": "6a959ce8-7f12-4176-94a6-4fe93f8a0fee",
+      "name": "Jalankan manual",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        300
+      ],
+      "parameters": {}
+    }
+  ],
+  "pinData": {},
+  "meta": {
+    "aiBuilderAssisted": true,
+    "builderVariant": "mcp"
+  }
+}

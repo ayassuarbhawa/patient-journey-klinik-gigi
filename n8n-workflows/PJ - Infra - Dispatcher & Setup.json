@@ -1,0 +1,1541 @@
+{
+  "id": "zZgf0OP0zBi4HfK2",
+  "name": "PJ - Infra - Dispatcher & Setup",
+  "active": false,
+  "isArchived": false,
+  "versionId": "1f7e1ef7-6319-4de4-b1c2-3225e987c2ff",
+  "createdAt": "2026-10-21T11:56:30.657Z",
+  "updatedAt": "2026-12-07T15:40:40.551Z",
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": true,
+    "errorWorkflow": "kQVaDhH2dRTxILj2",
+    "timezone": "Asia/Jakarta",
+    "saveDataErrorExecution": "all",
+    "saveDataSuccessExecution": "none"
+  },
+  "tags": [],
+  "description": "Infra: dispatcher outbox (Telegram, Gmail, kuitansi PDF via Google Docs, retry) dan setup database manual.",
+  "connections": {
+    "07 | Kirim antrean tiap 10 detik": {
+      "main": [
+        [
+          {
+            "node": "07 | Klaim satu pesan",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "07 | Klaim satu pesan": {
+      "main": [
+        [
+          {
+            "node": "07 | Buka hasil database",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "07 | Recovery pesan urgent tiap 10 detik": {
+      "main": [
+        [
+          {
+            "node": "07 | Prioritas dokter sebelum reminder",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "07 | Prioritas dokter sebelum reminder": {
+      "main": [
+        [
+          {
+            "node": "07 | Buka hasil database",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "07 | Buka hasil database": {
+      "main": [
+        [
+          {
+            "node": "07 | Ada pesan?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "07 | Ada pesan?": {
+      "main": [
+        [
+          {
+            "node": "07 | Job diterima",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "07 | Job diterima": {
+      "main": [
+        [
+          {
+            "node": "07 | Kanal Telegram?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "07 | Kanal Telegram?": {
+      "main": [
+        [
+          {
+            "node": "07 | Telegram kirim pesan",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "07 | Kanal email?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "07 | Kanal email?": {
+      "main": [
+        [
+          {
+            "node": "07 | Gmail kirim email",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "07 | Job kuitansi diterima",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "07 | Telegram kirim pesan": {
+      "main": [
+        [
+          {
+            "node": "07 | Susun acknowledgement",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "07 | Gmail kirim email": {
+      "main": [
+        [
+          {
+            "node": "07 | Susun acknowledgement",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "07 | Susun acknowledgement": {
+      "main": [
+        [
+          {
+            "node": "07 | Catat hasil dan retry outbox",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "07 | Job kuitansi diterima": {
+      "main": [
+        [
+          {
+            "node": "07 | PDF sudah tersimpan di Drive?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "07 | PDF sudah tersimpan di Drive?": {
+      "main": [
+        [
+          {
+            "node": "07 | Drive - ambil PDF untuk retry",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "07 | Susun isi kuitansi",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "07 | Validasi file benar-benar PDF": {
+      "main": [
+        [
+          {
+            "node": "07 | PDF berhasil?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "07 | PDF berhasil?": {
+      "main": [
+        [
+          {
+            "node": "07 | Google Drive - simpan kuitansi",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "07 | Kuitansi belum berhasil",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "07 | Google Drive - simpan kuitansi": {
+      "main": [
+        [
+          {
+            "node": "07 | Drive berhasil?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "07 | Drive berhasil?": {
+      "main": [
+        [
+          {
+            "node": "07 | Simpan file ID sebelum kirim email",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "07 | Kuitansi belum berhasil",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "07 | Simpan file ID sebelum kirim email": {
+      "main": [
+        [
+          {
+            "node": "07 | Buka kembali PDF tersimpan",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "07 | Drive - ambil PDF untuk retry": {
+      "main": [
+        [
+          {
+            "node": "07 | Pasangkan PDF retry dengan pasien",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "07 | Pasangkan PDF retry dengan pasien": {
+      "main": [
+        [
+          {
+            "node": "07 | Lampiran retry tersedia?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "07 | Lampiran retry tersedia?": {
+      "main": [
+        [
+          {
+            "node": "07 | Pasien punya email?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "07 | Kuitansi belum berhasil",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "07 | Kuitansi belum berhasil": {
+      "main": [
+        [
+          {
+            "node": "07 | Susun acknowledgement",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "07 | Hasil kuitansi": {
+      "main": [
+        [
+          {
+            "node": "07 | Susun acknowledgement",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "07 | Drive - ekspor Google Docs menjadi PDF": {
+      "main": [
+        [
+          {
+            "node": "07 | Validasi file benar-benar PDF",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "00 | Setup database - jalankan sekali": {
+      "main": [
+        [
+          {
+            "node": "00 | EDIT KONFIGURASI DEMO",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "00 | EDIT KONFIGURASI DEMO": {
+      "main": [
+        [
+          {
+            "node": "00 | Cek schema v4 sudah terpasang",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "00 | Cek schema v4 sudah terpasang": {
+      "main": [
+        [
+          {
+            "node": "00 | Simpan konfigurasi dan PIN dokter",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "07 | Susun isi kuitansi": {
+      "main": [
+        [
+          {
+            "node": "07 | Google Docs - buat kuitansi dari template HTML",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "07 | Google Docs - buat kuitansi dari template HTML": {
+      "main": [
+        [
+          {
+            "node": "07 | Drive - ekspor Google Docs menjadi PDF",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "07 | Gmail - kirim lampiran kuitansi": {
+      "main": [
+        [
+          {
+            "node": "07 | Cari chat Telegram pasien",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "07 | Cari chat Telegram pasien": {
+      "main": [
+        [
+          {
+            "node": "07 | Siapkan PDF untuk Telegram",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "07 | Siapkan PDF untuk Telegram": {
+      "main": [
+        [
+          {
+            "node": "07 | Pasien punya Telegram?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "07 | Pasien punya Telegram?": {
+      "main": [
+        [
+          {
+            "node": "07 | Telegram - kirim PDF kuitansi",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "07 | Hasil kuitansi",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "07 | Telegram - kirim PDF kuitansi": {
+      "main": [
+        [
+          {
+            "node": "07 | Hasil kuitansi",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "07 | Buka kembali PDF tersimpan": {
+      "main": [
+        [
+          {
+            "node": "07 | Pasien punya email?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "07 | Pasien punya email?": {
+      "main": [
+        [
+          {
+            "node": "07 | Gmail - kirim lampiran kuitansi",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "07 | Cari chat Telegram pasien",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "id": "ff6d693d-3237-4756-a38c-606cb1e66a4a",
+      "name": "07 | Kirim antrean tiap 10 detik",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        300
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "*/10 * * * * *"
+            }
+          ]
+        }
+      },
+      "notes": "Background tiap 10 detik. Satu job per claim."
+    },
+    {
+      "id": "1f82239d-7c55-49e7-bb64-8b9596b77d95",
+      "name": "07 | Klaim satu pesan",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        300,
+        300
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "SELECT pj.claim_delivery(false) AS payload;",
+        "options": {}
+      },
+      "notes": "Ambil satu job memakai FOR UPDATE SKIP LOCKED dan lease 10 menit. Job sukses ditandai sent.",
+      "credentials": {
+        "postgres": {
+          "id": "GANTI_CREDENTIAL",
+          "name": "Postgres account"
+        }
+      }
+    },
+    {
+      "id": "c4cedd5f-31e6-4b62-a1ca-65c38bfea071",
+      "name": "07 | Recovery pesan urgent tiap 10 detik",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        520
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "*/10 * * * * *"
+            }
+          ]
+        }
+      },
+      "notes": "Recovery job dokter (priority >= 90). Jalur utama darurat dikirim langsung dari workflow Tahap 1."
+    },
+    {
+      "id": "918e80de-37ac-4271-b13f-7aafd4854876",
+      "name": "07 | Prioritas dokter sebelum reminder",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        300,
+        520
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "SELECT pj.claim_delivery(true) AS payload;",
+        "options": {}
+      },
+      "notes": "Hanya priority >=90; tidak menunggu receipt atau reminder biasa.",
+      "credentials": {
+        "postgres": {
+          "id": "GANTI_CREDENTIAL",
+          "name": "Postgres account"
+        }
+      }
+    },
+    {
+      "id": "48aae684-d5ce-45cb-9cd2-6916689b2046",
+      "name": "07 | Buka hasil database",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        600,
+        300
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return $input.all().map(i => ({json:i.json.payload}));"
+      },
+      "notes": "Mengubah kolom payload JSONB dari PostgreSQL menjadi data item. Tidak menjalankan keputusan bisnis."
+    },
+    {
+      "id": "775c7add-c63e-421d-bb46-eec30243c349",
+      "name": "07 | Ada pesan?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        900,
+        300
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "ac56192e-a215-41b9-8811-d1c872667540",
+              "leftValue": "={{ $json.route }}",
+              "rightValue": "send",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "notes": "False: antrean kosong."
+    },
+    {
+      "id": "a672ab52-42af-4f66-a117-44a7f4c230b4",
+      "name": "07 | Job diterima",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1200,
+        300
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const a=$input.all();if(a.length!==1)throw Error('Delivery requires one job per call');const c=a[0].json;if(!c.job_id||!c.attempt_token||!['telegram','email','receipt'].includes(c.channel))throw Error('Invalid claimed job');return a;"
+      },
+      "notes": "Validasi job hasil claim_delivery: satu job, ada job_id + attempt_token, kanal telegram/email/receipt."
+    },
+    {
+      "id": "a5eb5a1c-d27a-4e25-89e1-37fca5e79f64",
+      "name": "07 | Kanal Telegram?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1500,
+        300
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "1d8cbf08-1392-404e-a6a9-1378f4e4ec76",
+              "leftValue": "={{ $json.channel }}",
+              "rightValue": "telegram",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "notes": "True Telegram. False diuji sebagai email atau receipt."
+    },
+    {
+      "id": "42b3d77b-ac13-4a9d-a6c5-0799c4b27d4a",
+      "name": "07 | Kanal email?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1800,
+        300
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "72d7a1bf-0c44-405f-9852-36d2ae53fcc1",
+              "leftValue": "={{ $json.channel }}",
+              "rightValue": "email",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "notes": "True: email (laporan mingguan). False: kuitansi PDF untuk treatment lunas."
+    },
+    {
+      "id": "8461991b-16fa-4064-800f-f5b8b72625ce",
+      "name": "07 | Telegram kirim pesan",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1800,
+        520
+      ],
+      "parameters": {
+        "resource": "message",
+        "operation": "sendMessage",
+        "chatId": "={{ $json.chat_id }}",
+        "text": "={{ $json.text }}",
+        "replyMarkup": "={{ $json.confirm_command ? \"inlineKeyboard\" : \"none\" }}",
+        "inlineKeyboard": {
+          "rows": [
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "Konfirmasi",
+                    "additionalFields": {
+                      "callback_data": "={{ $json.confirm_command }}"
+                    }
+                  },
+                  {
+                    "text": "Reschedule",
+                    "additionalFields": {
+                      "callback_data": "={{ $json.reschedule_command }}"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "additionalFields": {
+          "appendAttribution": false,
+          "parse_mode": "HTML"
+        }
+      },
+      "notes": "Teks di-escape untuk HTML ketika berasal pasien/dokter. Reminder memakai tombol Konfirmasi / Reschedule; perintah /confirm dan /reschedule sebagai alternatif.",
+      "onError": "continueRegularOutput",
+      "webhookId": "63f7144f-c472-4368-967e-b981e84923a4",
+      "credentials": {
+        "telegramApi": {
+          "id": "GANTI_CREDENTIAL",
+          "name": "Purwa Gigi Bot"
+        }
+      }
+    },
+    {
+      "id": "41a94eca-be56-4d7a-b947-c580a34ed937",
+      "name": "07 | Gmail kirim email",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        2100,
+        300
+      ],
+      "parameters": {
+        "resource": "message",
+        "operation": "send",
+        "sendTo": "={{ $json.email }}",
+        "subject": "={{ $json.subject }}",
+        "emailType": "text",
+        "message": "={{ $json.text }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "notes": "Laporan mingguan dan pesan administratif via Gmail. Tidak memasukkan identitas pasien ke laporan pemilik.",
+      "onError": "continueRegularOutput",
+      "webhookId": "225f4890-ad7f-4dbd-bb79-f9dcc4a734c1",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "GANTI_CREDENTIAL",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "id": "871fb21b-3e34-4434-85d1-cc367a3e979a",
+      "name": "07 | Susun acknowledgement",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        5700,
+        300
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const job=$('07 | Job diterima').first().json;const r=$input.first().json;return [{json:{job_id:job.job_id,attempt_token:job.attempt_token,response:r.provider_response||r,drive_file_id:r.drive_file_id||job.drive_file_id||null}}];"
+      },
+      "notes": "Gabungkan hasil Telegram / Gmail / kuitansi menjadi satu format, lalu catat ke outbox. Error provider dicatat sebagai gagal (retry), bukan sukses palsu."
+    },
+    {
+      "id": "d844f527-e61e-410a-916f-1ba3590aa1a8",
+      "name": "07 | Catat hasil dan retry outbox",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        6000,
+        300
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "SELECT pj.finish_delivery($1::jsonb) AS payload;",
+        "options": {
+          "queryReplacement": "={{ [JSON.stringify($json)] }}"
+        }
+      },
+      "notes": "Memeriksa attempt_token. Sukses menjadi sent; gagal -> retry backoff (30s, 60s, 120s) lalu dead-letter + alert admin.",
+      "credentials": {
+        "postgres": {
+          "id": "GANTI_CREDENTIAL",
+          "name": "Postgres account"
+        }
+      }
+    },
+    {
+      "id": "fd7d2f99-b1e5-4872-9f68-7e7cfc25f22d",
+      "name": "07 | Job kuitansi diterima",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2100,
+        750
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const a=$input.all();if(a.length!==1)throw Error('Receipt requires one job per call');const c=a[0].json;if(c.channel!=='receipt'||!c.job_id||!c.attempt_token||!c.treatment_id)throw Error('Invalid receipt job');return a;"
+      },
+      "notes": "Satu job = satu pasien = satu PDF, supaya lampiran tidak tertukar antar pasien."
+    },
+    {
+      "id": "774b999c-11bd-4839-97c3-7567c022dad4",
+      "name": "07 | PDF sudah tersimpan di Drive?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        2400,
+        750
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "2cd8003a-216a-4094-9542-042ac258f720",
+              "leftValue": "={{ $json.drive_file_id ? \"yes\" : \"no\" }}",
+              "rightValue": "yes",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "notes": "Retry email: pakai file ID yang sudah tersimpan. False baru membuat PDF."
+    },
+    {
+      "id": "28d0fc7c-6c14-4f24-8efa-1494da4de886",
+      "name": "07 | Susun isi kuitansi",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2700,
+        750
+      ],
+      "parameters": {
+        "jsCode": "const c = $input.first().json;\nconst esc = s => String(s ?? '-').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\"/g,'&quot;');\nconst rp = n => 'Rp ' + Number(n || 0).toLocaleString('id-ID');\nconst satuan = ['','satu','dua','tiga','empat','lima','enam','tujuh','delapan','sembilan','sepuluh','sebelas'];\nconst terbilang = n => {\n  n = Math.floor(Number(n) || 0);\n  if (n < 12) return satuan[n];\n  if (n < 20) return terbilang(n - 10) + ' belas';\n  if (n < 100) return terbilang(Math.floor(n / 10)) + ' puluh ' + terbilang(n % 10);\n  if (n < 200) return 'seratus ' + terbilang(n - 100);\n  if (n < 1000) return terbilang(Math.floor(n / 100)) + ' ratus ' + terbilang(n % 100);\n  if (n < 2000) return 'seribu ' + terbilang(n - 1000);\n  if (n < 1e6) return terbilang(Math.floor(n / 1000)) + ' ribu ' + terbilang(n % 1000);\n  if (n < 1e9) return terbilang(Math.floor(n / 1e6)) + ' juta ' + terbilang(n % 1e6);\n  return terbilang(Math.floor(n / 1e9)) + ' miliar ' + terbilang(n % 1e9);\n};\nconst kapital = s => s.replace(/\\s+/g, ' ').trim().replace(/(^|\\s)\\S/g, x => x.toUpperCase());\nconst tz = 'Asia/Jakarta';\nconst fmtTgl = iso => iso ? DateTime.fromISO(iso, { zone: tz }).setLocale('id').toFormat('d LLLL yyyy') : '-';\nconst fmtJam = iso => iso ? DateTime.fromISO(iso, { zone: tz }).toFormat('HH:mm') + ' WIB' : '';\nconst now = $now.setZone(tz).setLocale('id');\nconst noKw = c.no_kuitansi || ('KW-' + now.toFormat('yyyyLLdd') + '-' + String(c.treatment_id).slice(0, 6).toUpperCase());\nconst layanan = kapital(String(c.layanan || c.tindakan || '-'));\nconst tindakan = kapital(String(c.tindakan || '-'));\n\nconst C = { brand: '#0E7C86', brandDark: '#0A5C63', soft: '#E8F4F5', line: '#D5E3E5', text: '#1F2A2E', muted: '#6B7C80', ok: '#1E8E3E', okSoft: '#E6F4EA' };\nconst F = \"font-family:Arial,Helvetica,sans-serif;\";\nconst td = (content, style = '') => '<td style=\"' + F + 'padding:6pt 8pt;' + style + '\">' + content + '</td>';\nconst label = t => '<span style=\"' + F + 'font-size:8pt;color:' + C.muted + ';letter-spacing:1px;\">' + t + '</span>';\nconst val = (t, extra = '') => '<span style=\"' + F + 'font-size:10.5pt;color:' + C.text + ';' + extra + '\">' + t + '</span>';\n\nconst html = [\n'<html><head><meta charset=\"utf-8\"></head><body style=\"' + F + 'color:' + C.text + ';\">',\n// Header band\n'<table style=\"width:100%;border-collapse:collapse;background-color:' + C.brand + ';\"><tr>',\ntd('<span style=\"' + F + 'font-size:20pt;font-weight:bold;color:#FFFFFF;\">Klinik Gigi Purwa</span><br>' +\n   '<span style=\"' + F + 'font-size:9pt;color:#DDF1F3;\">Jl. Merdeka No. 10, Jakarta Pusat</span>', 'background-color:' + C.brand + ';border:1px solid ' + C.brand + ';padding:14pt 12pt;width:62%;'),\ntd('<span style=\"' + F + 'font-size:18pt;font-weight:bold;color:#FFFFFF;\">KUITANSI</span><br>' +\n   '<span style=\"' + F + 'font-size:9pt;color:#DDF1F3;\">' + esc(noKw) + '</span>', 'background-color:' + C.brand + ';border:1px solid ' + C.brand + ';padding:14pt 12pt;text-align:right;'),\n'</tr></table>',\n'<p style=\"font-size:6pt;\">&nbsp;</p>',\n// Info grid\n'<table style=\"width:100%;border-collapse:collapse;\"><tr>',\ntd(label('DITERIMA DARI') + '<br>' + val(esc(c.patient_name), 'font-weight:bold;font-size:12pt;') + '<br>' + val(esc(c.email), 'color:' + C.muted + ';font-size:9pt;'), 'width:50%;vertical-align:top;border:1px solid #FFFFFF;'),\ntd(label('TANGGAL KUNJUNGAN') + '<br>' + val(esc(fmtTgl(c.tanggal_kunjungan)) + ' ' + esc(fmtJam(c.tanggal_kunjungan))) + '<br>' +\n   label('DOKTER') + '<br>' + val(esc(c.dokter_nama)), 'width:50%;vertical-align:top;border:1px solid #FFFFFF;'),\n'</tr></table>',\n'<p style=\"font-size:6pt;\">&nbsp;</p>',\n// Items\n'<table style=\"width:100%;border-collapse:collapse;\">',\n'<tr>' +\n  td('<b style=\"color:#FFFFFF;\">Keterangan</b>', 'background-color:' + C.brandDark + ';border:1px solid ' + C.brandDark + ';width:70%;font-size:9.5pt;') +\n  td('<b style=\"color:#FFFFFF;\">Jumlah</b>', 'background-color:' + C.brandDark + ';border:1px solid ' + C.brandDark + ';text-align:right;font-size:9.5pt;') +\n'</tr>',\n'<tr>' +\n  td(val('<b>' + esc(tindakan) + '</b>') + '<br>' + val('Layanan: ' + esc(layanan), 'font-size:9pt;color:' + C.muted + ';'), 'border:1px solid ' + C.line + ';padding:9pt 8pt;') +\n  td(val(esc(rp(c.biaya))), 'text-align:right;border:1px solid ' + C.line + ';padding:9pt 8pt;') +\n'</tr>',\n'<tr>' +\n  td(val('<b>TOTAL DIBAYAR</b>'), 'background-color:' + C.soft + ';border:1px solid ' + C.line + ';padding:10pt 8pt;') +\n  td(val('<b>' + esc(rp(c.biaya)) + '</b>', 'font-size:13pt;color:' + C.brandDark + ';'), 'background-color:' + C.soft + ';border:1px solid ' + C.line + ';text-align:right;padding:10pt 8pt;') +\n'</tr>',\n'</table>',\n'<p style=\"' + F + 'font-size:9pt;color:' + C.muted + ';margin-top:6pt;margin-bottom:12pt;\"><i>Terbilang: ' + esc(kapital(terbilang(c.biaya)) + ' Rupiah') + '</i></p>',\n// Status + signature\n'<table style=\"width:100%;border-collapse:collapse;\"><tr>',\ntd('<span style=\"' + F + 'font-size:11pt;font-weight:bold;color:' + C.ok + ';\">&#10003; LUNAS</span><br>' +\n   '<span style=\"' + F + 'font-size:8.5pt;color:' + C.muted + ';\">Dibayar ' + esc(now.toFormat('d LLLL yyyy')) + '</span>', 'background-color:' + C.okSoft + ';border:1px solid #FFFFFF;width:32%;text-align:center;vertical-align:middle;padding:10pt;'),\ntd('&nbsp;', 'width:28%;border:1px solid #FFFFFF;'),\ntd(val('Jakarta, ' + esc(now.toFormat('d LLLL yyyy')), 'font-size:9.5pt;') + '<br><br><br>' + val('<b>Admin Klinik Gigi Purwa</b>', 'font-size:9.5pt;'), 'text-align:center;vertical-align:top;border:1px solid #FFFFFF;'),\n'</tr></table>',\nc.catatan_kontrol ? '<p style=\"' + F + 'font-size:9.5pt;color:' + C.text + ';margin-top:12pt;\">Jadwal kontrol berikutnya: <b>' + esc(fmtTgl(c.catatan_kontrol)) + '</b></p>' : '',\n'<p style=\"font-size:6pt;\">&nbsp;</p>',\n'<p style=\"' + F + 'font-size:8pt;color:' + C.line + ';text-align:center;margin-top:18pt;\">' + '&#9472;'.repeat(48) + '</p>',\n'<p style=\"' + F + 'font-size:8.5pt;color:' + C.muted + ';text-align:center;\">Terima kasih telah mempercayakan perawatan gigi Anda kepada kami.<br>Kuitansi ini diterbitkan otomatis oleh sistem Klinik Gigi Purwa. Pertanyaan seputar pembayaran dapat disampaikan melalui chat Telegram klinik.</p>',\n'</body></html>'\n].join('');\n\nconst boundary = 'pjkuitansi' + String(c.job_id || '').replace(/-/g, '').slice(0, 12);\nconst meta = { name: 'kuitansi-' + noKw, mimeType: 'application/vnd.google-apps.document', parents: c.drive_folder_id ? [c.drive_folder_id] : [] };\nconst body = '--' + boundary + '\\r\\nContent-Type: application/json; charset=UTF-8\\r\\n\\r\\n' + JSON.stringify(meta) +\n  '\\r\\n--' + boundary + '\\r\\nContent-Type: text/html; charset=UTF-8\\r\\n\\r\\n' + html + '\\r\\n--' + boundary + '--';\nreturn [{ json: { ...c, no_kuitansi: noKw, receipt_html: html, multipart_body: body, multipart_type: 'multipart/related; boundary=' + boundary } }];\n",
+        "mode": "runOnceForAllItems"
+      },
+      "notes": "Template kuitansi deterministik, hanya untuk pembayaran lunas. Isi teks dibuat di n8n, bukan oleh AI."
+    },
+    {
+      "id": "076f9b1f-7a1f-44dc-acea-b5f3b981d212",
+      "name": "07 | Validasi file benar-benar PDF",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3300,
+        750
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const items=$input.all();for(let i=0;i<items.length;i++){if(!items[i].binary?.data){items[i].json.pdf_ok=false;continue;}const b=await this.helpers.getBinaryDataBuffer(i,'data');items[i].json.pdf_ok=b.subarray(0,5).toString()==='%PDF-';if(!items[i].json.pdf_ok){delete items[i].binary;items[i].json={error:'PDF signature invalid',pdf_ok:false};}}return items;"
+      },
+      "notes": "Periksa magic bytes %PDF-. HTML/error yang diberi ekstensi pdf tidak boleh diunggah."
+    },
+    {
+      "id": "897c5375-de62-46cc-af3c-fefcf13ef987",
+      "name": "07 | PDF berhasil?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        3600,
+        750
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "972360fd-67fb-4181-8995-412d41b0b943",
+              "leftValue": "={{ $json.pdf_ok ? \"yes\" : \"no\" }}",
+              "rightValue": "yes",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "notes": "Hanya binary PDF yang diteruskan ke Drive. Error mengembalikan job ke antrean."
+    },
+    {
+      "id": "2d62f2f9-375e-48ed-859f-4277ecf33bf8",
+      "name": "07 | Google Drive - simpan kuitansi",
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        3900,
+        750
+      ],
+      "parameters": {
+        "resource": "file",
+        "operation": "upload",
+        "inputDataFieldName": "data",
+        "name": "={{ \"kuitansi-\" + $(\"07 | Job kuitansi diterima\").first().json.treatment_id + \".pdf\" }}",
+        "driveId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "My Drive"
+        },
+        "folderId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $(\"07 | Job kuitansi diterima\").first().json.drive_folder_id }}"
+        },
+        "options": {}
+      },
+      "notes": "Folder privat khusus kuitansi dummy. Tidak mengubah izin menjadi publik. File ID dicatat, email memakai lampiran.",
+      "onError": "continueRegularOutput",
+      "disabled": false,
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "GANTI_CREDENTIAL",
+          "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "id": "5a413be4-425a-4619-ae23-b4cb3a74db4b",
+      "name": "07 | Drive berhasil?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        4200,
+        750
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "5632afaf-393d-42f7-a914-0121b72add4a",
+              "leftValue": "={{ $json.id ? \"yes\" : \"no\" }}",
+              "rightValue": "yes",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "notes": "Upload gagal: jangan kirim kuitansi yang belum tersimpan."
+    },
+    {
+      "id": "5a601393-bc13-41e5-9296-ea4ce723ac3a",
+      "name": "07 | Simpan file ID sebelum kirim email",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        4500,
+        750
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "SELECT pj.save_receipt_file($1::jsonb) AS payload;",
+        "options": {
+          "queryReplacement": "={{ [JSON.stringify(({job_id:$('07 | Job kuitansi diterima').first().json.job_id,attempt_token:$('07 | Job kuitansi diterima').first().json.attempt_token,drive_file_id:$('07 | Google Drive - simpan kuitansi').first().json.id}))] }}"
+        }
+      },
+      "notes": "Jika Gmail gagal, retry mendownload PDF yang sama, bukan upload ulang.",
+      "credentials": {
+        "postgres": {
+          "id": "GANTI_CREDENTIAL",
+          "name": "Postgres account"
+        }
+      }
+    },
+    {
+      "id": "539f79f0-f1e7-472e-be5a-65dd320ef72a",
+      "name": "07 | Buka kembali PDF tersimpan",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        4800,
+        750
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const c=$('07 | Job kuitansi diterima').first().json;const file=$('07 | Google Drive - simpan kuitansi').first().json;const binary=$('07 | Drive - ekspor Google Docs menjadi PDF').first().binary;binary.data.fileName='kuitansi-'+c.treatment_id+'.pdf';binary.data.mimeType='application/pdf';return [{json:{...c,drive_file_id:file.id},binary}];"
+      },
+      "notes": "Pasangkan job, file ID, dan binary PDF dari eksekusi yang sama."
+    },
+    {
+      "id": "8b643fee-657e-4cff-a819-0781b357e69e",
+      "name": "07 | Drive - ambil PDF untuk retry",
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        2700,
+        970
+      ],
+      "parameters": {
+        "resource": "file",
+        "operation": "download",
+        "fileId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $json.drive_file_id }}"
+        },
+        "options": {
+          "binaryPropertyName": "data"
+        }
+      },
+      "notes": "File ID tersimpan digunakan kembali; tidak membuat duplikat Drive.",
+      "onError": "continueRegularOutput",
+      "disabled": false,
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "GANTI_CREDENTIAL",
+          "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "id": "57af4959-9610-4256-b9e4-17c7f03bef0d",
+      "name": "07 | Pasangkan PDF retry dengan pasien",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3000,
+        970
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const c=$('07 | Job kuitansi diterima').first().json;const i=$input.first();if(!i.binary?.data)return [{json:{error:'Drive download failed'}}];i.binary.data.fileName='kuitansi-'+c.treatment_id+'.pdf';return [{json:c,binary:i.binary}];"
+      },
+      "notes": "Mengikat lampiran retry ke job yang sama."
+    },
+    {
+      "id": "7559a97f-9ff6-4bdf-938f-3e6a5adf40f7",
+      "name": "07 | Lampiran retry tersedia?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        3300,
+        970
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "6a467092-9419-4f30-896f-334d4eaa6e59",
+              "leftValue": "={{ $binary?.data ? \"yes\" : \"no\" }}",
+              "rightValue": "yes",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "notes": "Gagal download tidak diteruskan sebagai email kosong."
+    },
+    {
+      "id": "1f31e4f2-1cca-4af5-9d76-6695011e72d8",
+      "name": "07 | Gmail - kirim lampiran kuitansi",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        5100,
+        750
+      ],
+      "parameters": {
+        "resource": "message",
+        "operation": "send",
+        "sendTo": "={{ $json.email }}",
+        "subject": "={{ 'Kuitansi ' + ($json.no_kuitansi || '') + ' - Klinik Gigi Purwa' }}",
+        "emailType": "text",
+        "message": "Halo, terlampir kuitansi pembayaran kunjungan Anda di Klinik Gigi Purwa. Terima kasih sudah mempercayakan perawatan gigi Anda kepada kami.",
+        "options": {
+          "appendAttribution": false,
+          "attachmentsUi": {
+            "attachmentsBinary": [
+              {
+                "property": "data"
+              }
+            ]
+          }
+        }
+      },
+      "notes": "Kuitansi dikirim sebagai attachment. Ringkasan perawatan memiliki jalur approval terpisah.",
+      "onError": "continueRegularOutput",
+      "webhookId": "11b35f93-7252-4b66-b1bc-ce85ca9b2ebf",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "GANTI_CREDENTIAL",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "id": "b708bf23-72b2-41fb-bbdc-050d0ef70d8b",
+      "name": "07 | Kuitansi belum berhasil",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        4500,
+        970
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const c=$('07 | Job kuitansi diterima').first().json;return [{json:{provider_response:{error:'Receipt generation/upload/download failed'},drive_file_id:c.drive_file_id||null}}];"
+      },
+      "notes": "Kegagalan PDF/Drive/download dikembalikan sebagai hasil gagal; outbox menjadwalkan retry."
+    },
+    {
+      "id": "6f3a89db-46b8-42dd-9faa-6debea38e7eb",
+      "name": "07 | Hasil kuitansi",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        5400,
+        750
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const c=$('07 | Job kuitansi diterima').first().json;\nconst file=c.drive_file_id||($('07 | Google Drive - simpan kuitansi').isExecuted?$('07 | Google Drive - simpan kuitansi').first().json.id:null);\nlet resp;\nif (c.email) {\n  const r=$('07 | Gmail - kirim lampiran kuitansi').first().json;\n  resp = r.id&&!r.error?{id:r.id}:{error:'Receipt email failed'};\n} else {\n  let t=null;\n  try { if ($('07 | Telegram - kirim PDF kuitansi').isExecuted) t=$('07 | Telegram - kirim PDF kuitansi').first().json; } catch (e) {}\n  const mid = t && !t.error ? (t.message_id || t.result?.message_id) : null;\n  resp = mid ? {message_id:String(mid)} : {error:'Receipt Telegram failed (pasien tanpa email)'};\n}\nreturn [{json:{provider_response:resp,drive_file_id:file||null}}];"
+      },
+      "notes": "Hasil Gmail + file ID Drive. File ID dipakai ulang saat retry.",
+      "executeOnce": true
+    },
+    {
+      "id": "823ab763-12c9-4dc8-bb0f-3b69e1412ec5",
+      "name": "07 | Drive - ekspor Google Docs menjadi PDF",
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        3120,
+        750
+      ],
+      "parameters": {
+        "resource": "file",
+        "operation": "download",
+        "fileId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $json.id }}"
+        },
+        "options": {
+          "binaryPropertyName": "data",
+          "googleFileConversion": {
+            "conversion": {
+              "docsToFormat": "application/pdf"
+            }
+          },
+          "fileName": "={{ \"kuitansi-\" + $(\"07 | Job kuitansi diterima\").first().json.treatment_id + \".pdf\" }}"
+        }
+      },
+      "notes": "Ekspor Google Docs menjadi binary PDF. Gagal -> tidak ada binary -> Validasi menandai pdf_ok=false.",
+      "onError": "continueRegularOutput",
+      "disabled": false,
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "GANTI_CREDENTIAL",
+          "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "id": "b57cb67e-ea1c-458f-bb0d-fe31a73d2af7",
+      "name": "BAGIAN - Dispatcher: Telegram / Gmail / kuitansi PDF + retry",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -40,
+        120
+      ],
+      "parameters": {
+        "content": "### Dispatcher: Telegram / Gmail / kuitansi PDF + retry",
+        "color": 7,
+        "width": 900,
+        "height": 120
+      }
+    },
+    {
+      "id": "9ef3ac7f-bb4d-4982-9e65-1dd6ed0a958b",
+      "name": "00 | Setup database - jalankan sekali",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        1530
+      ],
+      "parameters": {},
+      "notes": "Jalankan manual (pilih trigger ini) setelah DATABASE_V4.sql dipasang dan credential Postgres dipilih. Aman dijalankan ulang."
+    },
+    {
+      "id": "60e9fd76-4048-4080-8a0f-963259ccc032",
+      "name": "00 | EDIT KONFIGURASI DEMO",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        300,
+        1530
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "{\n  \"enabled\": false,\n  \"admin_chat_id\": 0,\n  \"owner_email\": \"owner@example.com\",\n  \"form_base_url\": \"https://n8n.example.com/form\",\n  \"drive_folder_id\": \"GANTI_DRIVE_FOLDER_ID\",\n  \"groq_model\": \"llama-3.3-70b-versatile\",\n  \"doctor_chat_ids\": {\n    \"DRG-SURYA\": 0,\n    \"DRG-ANGGA\": 0,\n    \"DRG-CHANDRA\": 0,\n    \"DRG-VIVI\": 0\n  }\n}",
+        "options": {}
+      },
+      "notes": "Edit nilai non-secret. enabled=false mengunci proses sampai konfigurasi lengkap. API key/token hanya pada Credentials n8n. PIN dokter baru muncul sekali pada output setup; simpan privat."
+    },
+    {
+      "id": "d9cde476-d9f7-41c4-b202-3cc9fe446bd5",
+      "name": "00 | Cek schema v4 sudah terpasang",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        600,
+        1530
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "DO $$\nDECLARE missing text;\nBEGIN\n IF to_regnamespace('pj') IS NULL THEN RAISE EXCEPTION 'Schema pj belum ada. Jalankan DATABASE_V4.sql di Supabase > SQL Editor terlebih dahulu.'; END IF;\n SELECT string_agg(f, ', ') INTO missing FROM unnest(ARRAY['act_faq','act_complaint','act_booking','act_reschedule','act_other','act_aftercare_normal','act_aftercare_escalate','act_sentiment','act_summary','act_weekly','act_ai_fallback','review_approve','review_revise','review_reject','job_reminder','job_unresponsive','job_no_show','job_aftercare_checkin','job_recall','setup_config']) f\n  WHERE NOT EXISTS (SELECT 1 FROM pg_proc p JOIN pg_namespace n ON n.oid=p.pronamespace WHERE n.nspname='pj' AND p.proname=f);\n IF missing IS NOT NULL THEN RAISE EXCEPTION 'Schema belum versi v4 (fungsi hilang: %). Jalankan ulang DATABASE_V4.sql di SQL Editor.', missing; END IF;\nEND $$;\nSELECT 'v4' AS schema_version, (SELECT count(*) FROM pj.faq) AS faq_rows, (SELECT count(*) FROM pj.doctors) AS doctors;",
+        "options": {}
+      },
+      "notes": "Memastikan DATABASE_V4.sql sudah dijalankan di Supabase SQL Editor. Jika belum, eksekusi berhenti dengan pesan jelas.",
+      "executeOnce": true,
+      "credentials": {
+        "postgres": {
+          "id": "GANTI_CREDENTIAL",
+          "name": "Postgres account"
+        }
+      }
+    },
+    {
+      "id": "0549a603-b402-45a6-919b-f8790291c18e",
+      "name": "00 | Simpan konfigurasi dan PIN dokter",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        900,
+        1530
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "SELECT pj.setup_config($1::jsonb) AS payload;",
+        "options": {
+          "queryReplacement": "={{ [JSON.stringify($('00 | EDIT KONFIGURASI DEMO').first().json)] }}"
+        }
+      },
+      "notes": "Membuat hash PIN unik tiap dokter. enabled=true hanya diterima setelah konfigurasi penerima valid.",
+      "credentials": {
+        "postgres": {
+          "id": "GANTI_CREDENTIAL",
+          "name": "Postgres account"
+        }
+      }
+    },
+    {
+      "id": "e6911bf7-e811-4792-8712-f8a84302de0f",
+      "name": "BAGIAN - Setup database (manual)",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -40,
+        1350
+      ],
+      "parameters": {
+        "content": "### Setup database (manual)",
+        "color": 7,
+        "width": 900,
+        "height": 120
+      }
+    },
+    {
+      "id": "76638b0d-4551-4413-9c24-9028fd69a816",
+      "name": "BACA - Langkah setup",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1150,
+        1350
+      ],
+      "parameters": {
+        "content": "## Urutan setup\n1. Supabase > SQL Editor > tempel isi **DATABASE_V4.sql** > Run (idempotent, aman diulang/upgrade dari v3).\n2. Pilih credential Postgres Supabase di node database.\n3. Isi EDIT KONFIGURASI DEMO, `enabled:false` > Execute workflow (trigger Setup) > **catat PIN dokter** dari output.\n4. Lengkapi chat ID admin/dokter, email, folder Drive > `enabled:true` > Execute lagi.",
+        "color": 4,
+        "width": 560,
+        "height": 250
+      }
+    },
+    {
+      "id": "b6655b9f-d582-4b8c-9791-fb21eff2f9d5",
+      "name": "BACA - PJ4 - Infra - Dispatcher & Setup",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -40,
+        -320
+      ],
+      "parameters": {
+        "content": "## Infra (dipakai semua tahap)\n- **Dispatcher** tiap 10 detik: klaim satu job outbox -> Telegram / Gmail / kuitansi (Google Docs -> PDF -> cek `%PDF-` -> Drive -> Gmail) -> `finish_delivery` (retry 3x, dead-letter + alert admin).\n- **Setup** (manual): cek schema v4 sudah dipasang di Supabase, simpan konfigurasi demo, buat PIN dokter.\n\n**SETUP:** Settings > Error Workflow = PJ4 - Error Handler.",
+        "width": 1300,
+        "height": 300
+      }
+    },
+    {
+      "id": "6f3a4734-2567-4182-9d36-38909e9b583d",
+      "name": "07 | Google Docs - buat kuitansi dari template HTML",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2920,
+        750
+      ],
+      "parameters": {
+        "authentication": "predefinedCredentialType",
+        "body": "={{ $json.multipart_body }}",
+        "contentType": "raw",
+        "method": "POST",
+        "nodeCredentialType": "googleDriveOAuth2Api",
+        "options": {},
+        "rawContentType": "={{ $json.multipart_type }}",
+        "sendBody": true,
+        "url": "https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id,name,mimeType"
+      },
+      "onError": "continueRegularOutput",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "GANTI_CREDENTIAL",
+          "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "id": "ae7158c1-f688-41b5-aac4-8c8942676700",
+      "name": "07 | Cari chat Telegram pasien",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        5100,
+        1150
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "options": {
+          "queryReplacement": "={{ [ $('07 | Job kuitansi diterima').first().json.treatment_id ] }}"
+        },
+        "query": "SELECT p.telegram_chat_id::text AS chat_id FROM pj.treatments t JOIN pj.patients p ON p.patient_id = t.patient_id WHERE t.treatment_id = $1 AND p.telegram_chat_id IS NOT NULL AND NOT coalesce(p.is_fixture, false);"
+      },
+      "notes": "Read-only: chat Telegram pasien pemilik treatment. Pasien walk-in tanpa Telegram -> 0 baris.",
+      "onError": "continueRegularOutput",
+      "alwaysOutputData": true,
+      "credentials": {
+        "postgres": {
+          "id": "GANTI_CREDENTIAL",
+          "name": "Postgres account"
+        }
+      }
+    },
+    {
+      "id": "92a8590d-4638-4cce-9876-d8499434ab22",
+      "name": "07 | Siapkan PDF untuk Telegram",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        5400,
+        1150
+      ],
+      "parameters": {
+        "jsCode": "try {\n  const job = $('07 | Job kuitansi diterima').first().json;\n  let emailOk = false;\n  if (job.email) {\n    try { const g = $('07 | Gmail - kirim lampiran kuitansi').first().json; emailOk = !!(g && g.id && !g.error); } catch (e) {}\n  }\n  const chatId = $input.first()?.json?.chat_id || null;\n  let bin = null;\n  for (const n of ['07 | Buka kembali PDF tersimpan', '07 | Pasangkan PDF retry dengan pasien']) {\n    try { if ($(n).isExecuted && $(n).first().binary?.data) { bin = $(n).first().binary.data; break; } } catch (e) {}\n  }\n  // Ada email: PDF Telegram hanya setelah email sukses (retry email tidak membuat PDF ganda).\n  // Tanpa email: Telegram satu-satunya kanal.\n  const kirim = (emailOk || !job.email) && !!chatId && !!bin;\n  const out = { json: { kirim_tg: kirim ? 'yes' : 'no', chat_id: chatId, file_name: 'Kuitansi-' + (job.no_kuitansi || job.treatment_id) + '.pdf', caption: 'Kuitansi ' + (job.no_kuitansi || '') + ' - Klinik Gigi Purwa. Terima kasih sudah berkunjung.' } };\n  if (kirim) out.binary = { data: bin };\n  return [out];\n} catch (e) {\n  return [{ json: { kirim_tg: 'no', error: String(e.message || e) } }];\n}",
+        "mode": "runOnceForAllItems"
+      },
+      "notes": "PDF yang sama dengan lampiran email. Hanya dikirim bila email sukses (retry job tidak membuat PDF Telegram ganda) dan pasien punya Telegram.",
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "6fb88557-dcca-4743-b660-cda80bac3c37",
+      "name": "07 | Pasien punya Telegram?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        5700,
+        1150
+      ],
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "tgpdf1",
+              "leftValue": "={{ $json.kirim_tg }}",
+              "operator": {
+                "operation": "equals",
+                "type": "string"
+              },
+              "rightValue": "yes"
+            }
+          ],
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          }
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "17493467-cfbb-4324-a2cf-c7c8b7931d2d",
+      "name": "07 | Telegram - kirim PDF kuitansi",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        6000,
+        1050
+      ],
+      "parameters": {
+        "additionalFields": {
+          "caption": "={{ $json.caption }}",
+          "fileName": "={{ $json.file_name }}"
+        },
+        "binaryData": true,
+        "binaryPropertyName": "data",
+        "chatId": "={{ $json.chat_id }}",
+        "operation": "sendDocument",
+        "replyMarkup": "none",
+        "resource": "message"
+      },
+      "notes": "Kirim PDF kuitansi ke chat pasien. Gagal = dicatat saja, tidak retry (email sudah terkirim).",
+      "onError": "continueRegularOutput",
+      "webhookId": "2a5b9b9c-eba8-444a-a583-1330c204ab16",
+      "credentials": {
+        "telegramApi": {
+          "id": "GANTI_CREDENTIAL",
+          "name": "Purwa Gigi Bot"
+        }
+      }
+    },
+    {
+      "id": "400d5d3f-3e92-43bf-9ede-f934f1be2581",
+      "name": "07 | Pasien punya email?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        4950,
+        950
+      ],
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "emailada1",
+              "leftValue": "={{ $('07 | Job kuitansi diterima').first().json.email ? 'yes' : 'no' }}",
+              "operator": {
+                "operation": "equals",
+                "type": "string"
+              },
+              "rightValue": "yes"
+            }
+          ],
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          }
+        },
+        "options": {}
+      },
+      "notes": "Ada email: Gmail dulu lalu PDF Telegram. Tanpa email: langsung PDF Telegram."
+    }
+  ],
+  "pinData": {},
+  "meta": {
+    "aiBuilderAssisted": true,
+    "builderVariant": "mcp"
+  }
+}
